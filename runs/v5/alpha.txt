@@ -1,0 +1,2 @@
+0.120015625
+# OLLA's violation rate on ID val (A2.5): viol_safe of the id/val rows of runs/v5/m3/L2/*/eval.csv, identical in all 15 runs; written 2026-10-17 19:06:39

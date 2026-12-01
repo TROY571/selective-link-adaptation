@@ -1,0 +1,13 @@
+[d3] trust_d16: 96 seeds, 15 candidates, 2000 resamples recomputed
+[d3] trust_d256: 96 seeds, 15 candidates, 2000 resamples recomputed
+[d3] current_only: 96 seeds, 15 candidates, 2000 resamples recomputed
+PASS main se_lo: recomputed 2.291547634917649, table 2.2915476349176487, relative difference 1.9e-16
+PASS main se_hi: recomputed 2.9651564984760443, table 2.9651564984760435, relative difference 3.0e-16
+PASS h2h3 1 / H2: recomputed 0.39018928530053126, table 0.3901892853005311, relative difference 4.3e-16
+PASS h2h3 2 / H3: recomputed 1.053765526982456, table 1.053765526982456, relative difference 0.0e+00
+PASS h1 R_E1_q05: recomputed 0.360914631461516, table 0.3609146314617416, relative difference 6.3e-13
+PASS h1 R_E2_q05: recomputed 0.7065483074172807, table 0.706548307417285, relative difference 6.1e-15
+PASS h1 R_E3_q05: recomputed 0.7372054824818707, table 0.7372054824818661, relative difference 6.2e-15
+PASS h1 S_q95: recomputed 0.0008223309902609049, table 0.0008223309902609, relative difference 5.9e-15
+PASS h1 V_q95: recomputed 0.005152097766571421, table 0.0051520977665714, relative difference 4.2e-15
+D3 CHECK PASSED (0 of 9 differ; level L1, ID test, tile bootstrap, 2000 resamples)

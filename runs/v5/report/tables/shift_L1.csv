@@ -1,0 +1,127 @@
+family,gate,metric,change from ID [95 % interval]
+mild,always-AI,se,0.219
+mild,always-AI,viol_trust,−0.005
+mild,always-AI,retention,0.000
+mild,confidence gate,se,0.207
+mild,confidence gate,viol_trust,−0.006
+mild,confidence gate,retention,0.013
+mild,rule: NACK rate,se,0.180
+mild,rule: NACK rate,viol_trust,0.004
+mild,rule: NACK rate,retention,−0.056
+mild,"trust state, d = 16",se,0.204
+mild,"trust state, d = 16",viol_trust,0.016
+mild,"trust state, d = 16",retention,−0.055
+mild,256-d reference,se,0.202
+mild,256-d reference,viol_trust,0.022
+mild,256-d reference,retention,−0.059
+mild,no-memory gate,se,0.204
+mild,no-memory gate,viol_trust,0.014
+mild,no-memory gate,retention,−0.054
+mild,"safety MLP, 8 steps",se,0.204
+mild,"safety MLP, 8 steps",viol_trust,0.016
+mild,"safety MLP, 8 steps",retention,−0.054
+hard,always-AI,se,−0.111
+hard,always-AI,viol_trust,0.011
+hard,always-AI,retention,0.000
+hard,confidence gate,se,−0.169
+hard,confidence gate,viol_trust,0.012
+hard,confidence gate,retention,−0.101
+hard,rule: NACK rate,se,−0.113
+hard,rule: NACK rate,viol_trust,0.023
+hard,rule: NACK rate,retention,0.013
+hard,"trust state, d = 16",se,−0.138
+hard,"trust state, d = 16",viol_trust,0.046
+hard,"trust state, d = 16",retention,−0.077
+hard,256-d reference,se,−0.132
+hard,256-d reference,viol_trust,0.053
+hard,256-d reference,retention,−0.063
+hard,no-memory gate,se,−0.142
+hard,no-memory gate,viol_trust,0.051
+hard,no-memory gate,retention,−0.084
+hard,"safety MLP, 8 steps",se,−0.137
+hard,"safety MLP, 8 steps",viol_trust,0.052
+hard,"safety MLP, 8 steps",retention,−0.074
+f_delay,always-AI,se,−0.312
+f_delay,always-AI,viol_trust,−0.000
+f_delay,always-AI,retention,0.000
+f_delay,confidence gate,se,−0.336
+f_delay,confidence gate,viol_trust,0.000
+f_delay,confidence gate,retention,0.046
+f_delay,rule: NACK rate,se,−0.349
+f_delay,rule: NACK rate,viol_trust,0.024
+f_delay,rule: NACK rate,retention,−0.001
+f_delay,"trust state, d = 16",se,−0.360
+f_delay,"trust state, d = 16",viol_trust,0.040
+f_delay,"trust state, d = 16",retention,−0.114
+f_delay,256-d reference,se,−0.348
+f_delay,256-d reference,viol_trust,0.044
+f_delay,256-d reference,retention,−0.099
+f_delay,no-memory gate,se,−0.354
+f_delay,no-memory gate,viol_trust,0.044
+f_delay,no-memory gate,retention,−0.105
+f_delay,"safety MLP, 8 steps",se,−0.347
+f_delay,"safety MLP, 8 steps",viol_trust,0.044
+f_delay,"safety MLP, 8 steps",retention,−0.095
+f_cqi,always-AI,se,−0.019
+f_cqi,always-AI,viol_trust,0.050
+f_cqi,always-AI,retention,0.000
+f_cqi,confidence gate,se,−0.054
+f_cqi,confidence gate,viol_trust,0.051
+f_cqi,confidence gate,retention,−0.070
+f_cqi,rule: NACK rate,se,−0.079
+f_cqi,rule: NACK rate,viol_trust,0.063
+f_cqi,rule: NACK rate,retention,−0.137
+f_cqi,"trust state, d = 16",se,−0.029
+f_cqi,"trust state, d = 16",viol_trust,0.087
+f_cqi,"trust state, d = 16",retention,−0.034
+f_cqi,256-d reference,se,−0.035
+f_cqi,256-d reference,viol_trust,0.103
+f_cqi,256-d reference,retention,−0.049
+f_cqi,no-memory gate,se,−0.028
+f_cqi,no-memory gate,viol_trust,0.082
+f_cqi,no-memory gate,retention,−0.030
+f_cqi,"safety MLP, 8 steps",se,−0.028
+f_cqi,"safety MLP, 8 steps",viol_trust,0.087
+f_cqi,"safety MLP, 8 steps",retention,−0.031
+f_mobility,always-AI,se,0.253
+f_mobility,always-AI,viol_trust,−0.022
+f_mobility,always-AI,retention,0.000
+f_mobility,confidence gate,se,0.247
+f_mobility,confidence gate,viol_trust,−0.022
+f_mobility,confidence gate,retention,0.031
+f_mobility,rule: NACK rate,se,0.224
+f_mobility,rule: NACK rate,viol_trust,−0.012
+f_mobility,rule: NACK rate,retention,−0.031
+f_mobility,"trust state, d = 16",se,0.237
+f_mobility,"trust state, d = 16",viol_trust,−0.007
+f_mobility,"trust state, d = 16",retention,−0.057
+f_mobility,256-d reference,se,0.236
+f_mobility,256-d reference,viol_trust,−0.002
+f_mobility,256-d reference,retention,−0.060
+f_mobility,no-memory gate,se,0.238
+f_mobility,no-memory gate,viol_trust,−0.010
+f_mobility,no-memory gate,retention,−0.055
+f_mobility,"safety MLP, 8 steps",se,0.237
+f_mobility,"safety MLP, 8 steps",viol_trust,−0.007
+f_mobility,"safety MLP, 8 steps",retention,−0.056
+f_load,always-AI,se,0.035
+f_load,always-AI,viol_trust,−0.032
+f_load,always-AI,retention,0.000
+f_load,confidence gate,se,0.038
+f_load,confidence gate,viol_trust,−0.033
+f_load,confidence gate,retention,−0.280
+f_load,rule: NACK rate,se,0.089
+f_load,rule: NACK rate,viol_trust,−0.038
+f_load,rule: NACK rate,retention,0.231
+f_load,"trust state, d = 16",se,0.052
+f_load,"trust state, d = 16",viol_trust,−0.038
+f_load,"trust state, d = 16",retention,0.310
+f_load,256-d reference,se,0.054
+f_load,256-d reference,viol_trust,−0.041
+f_load,256-d reference,retention,0.331
+f_load,no-memory gate,se,0.051
+f_load,no-memory gate,viol_trust,−0.034
+f_load,no-memory gate,retention,0.297
+f_load,"safety MLP, 8 steps",se,0.052
+f_load,"safety MLP, 8 steps",viol_trust,−0.038
+f_load,"safety MLP, 8 steps",retention,0.310

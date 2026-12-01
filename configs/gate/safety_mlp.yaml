@@ -1,0 +1,21 @@
+# M4 safety-probability gate: MLP on the last 8 steps, no recurrent state
+# python scripts/train_gate.py --config configs/gate/safety_mlp.yaml
+# NOTE: the root / proposer values below are the PILOT defaults; the confirmatory chains (runs/v3s_confirm.sh,
+#   runs/v3s_meta.sh, runs/v3s_lvl1.sh, runs/v3s_ablation.sh) override root, proposer, name, out and the drop-inputs on the command line.
+root: data/raw/m2_munich_v2
+proposer: runs/m3/tf_l3_s0/best.pt   # fixed main proposer (plan 9.1)
+name: safety_mlp
+arch: window_mlp
+hidden: 128
+layers: 2
+context_len: 8
+drop_inputs: "14,15"         # masked gate inputs: speed, family id
+kappas: "0,0.5,1"            # behaviour policies of the training roll-outs (safe / mixed / AI executed)
+lambda_gain: 0.5             # Eq. 18
+lambda_defer: 0.5
+steps: 6000
+batch: 2048
+lr: 0.001
+warmup: 128
+train_family: id
+seed: 0

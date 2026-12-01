@@ -1,0 +1,53 @@
+{
+ "script": "scripts/m1_baselines.py",
+ "commit": "fd6c64ef9a74cc6447f8297e15f1a70b6f68d518",
+ "created": "2026-10-20T05:29:04",
+ "host": "lab245",
+ "device": "cuda:0",
+ "torch": "2.11.0+cu128",
+ "args": {
+  "root": "data/raw/m2_munich_v5_final",
+  "out": "runs/v5/m1",
+  "warmup": 128,
+  "splits": "test",
+  "replot": false,
+  "families": "id,mild,hard,f_delay,f_cqi,f_mobility,f_load",
+  "boot": 2000,
+  "cluster": "tile",
+  "seed": 0,
+  "no_figure": true
+ },
+ "root": "data/raw/m2_munich_v5_final",
+ "splits": [
+  "test"
+ ],
+ "families": [
+  "id",
+  "mild",
+  "hard",
+  "f_delay",
+  "f_cqi",
+  "f_mobility",
+  "f_load"
+ ],
+ "rollout_seed": 0,
+ "boot": 2000,
+ "boot_seed": 0,
+ "cluster": "tile",
+ "warmup": 128,
+ "files": {
+  "id/test": 500,
+  "mild/test": 500,
+  "hard/test": 500,
+  "f_delay/test": 500,
+  "f_cqi/test": 500,
+  "f_mobility/test": 500,
+  "f_load/test": 500
+ },
+ "policies": [
+  "olla",
+  "illa",
+  "oracle_mcs",
+  "oracle_mcs_expected"
+ ]
+}

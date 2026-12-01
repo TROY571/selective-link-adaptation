@@ -1,0 +1,127 @@
+family,gate,metric,change from ID [95 % interval]
+mild,always-AI,se,0.238
+mild,always-AI,viol_trust,0.001
+mild,always-AI,retention,0.000
+mild,confidence gate,se,0.083
+mild,confidence gate,viol_trust,0.029
+mild,confidence gate,retention,−0.048
+mild,rule: MCS excess,se,0.053
+mild,rule: MCS excess,viol_trust,0.018
+mild,rule: MCS excess,retention,−0.136
+mild,"trust state, d = 16",se,0.222
+mild,"trust state, d = 16",viol_trust,0.033
+mild,"trust state, d = 16",retention,−0.022
+mild,256-d reference,se,0.223
+mild,256-d reference,viol_trust,0.036
+mild,256-d reference,retention,−0.021
+mild,no-memory gate,se,0.217
+mild,no-memory gate,viol_trust,0.031
+mild,no-memory gate,retention,−0.027
+mild,"safety MLP, 8 steps",se,0.223
+mild,"safety MLP, 8 steps",viol_trust,0.033
+mild,"safety MLP, 8 steps",retention,−0.019
+hard,always-AI,se,−0.430
+hard,always-AI,viol_trust,−0.012
+hard,always-AI,retention,0.000
+hard,confidence gate,se,−0.244
+hard,confidence gate,viol_trust,0.104
+hard,confidence gate,retention,−0.049
+hard,rule: MCS excess,se,−0.201
+hard,rule: MCS excess,viol_trust,−0.001
+hard,rule: MCS excess,retention,0.229
+hard,"trust state, d = 16",se,−0.439
+hard,"trust state, d = 16",viol_trust,0.037
+hard,"trust state, d = 16",retention,−0.022
+hard,256-d reference,se,−0.431
+hard,256-d reference,viol_trust,0.034
+hard,256-d reference,retention,0.002
+hard,no-memory gate,se,−0.453
+hard,no-memory gate,viol_trust,0.042
+hard,no-memory gate,retention,−0.069
+hard,"safety MLP, 8 steps",se,−0.436
+hard,"safety MLP, 8 steps",viol_trust,0.043
+hard,"safety MLP, 8 steps",retention,−0.018
+f_delay,always-AI,se,−0.537
+f_delay,always-AI,viol_trust,−0.014
+f_delay,always-AI,retention,0.000
+f_delay,confidence gate,se,−0.534
+f_delay,confidence gate,viol_trust,0.017
+f_delay,confidence gate,retention,0.161
+f_delay,rule: MCS excess,se,−0.582
+f_delay,rule: MCS excess,viol_trust,−0.002
+f_delay,rule: MCS excess,retention,0.050
+f_delay,"trust state, d = 16",se,−0.640
+f_delay,"trust state, d = 16",viol_trust,0.015
+f_delay,"trust state, d = 16",retention,−0.140
+f_delay,256-d reference,se,−0.634
+f_delay,256-d reference,viol_trust,0.010
+f_delay,256-d reference,retention,−0.133
+f_delay,no-memory gate,se,−0.666
+f_delay,no-memory gate,viol_trust,0.006
+f_delay,no-memory gate,retention,−0.172
+f_delay,"safety MLP, 8 steps",se,−0.616
+f_delay,"safety MLP, 8 steps",viol_trust,0.018
+f_delay,"safety MLP, 8 steps",retention,−0.106
+f_cqi,always-AI,se,−0.105
+f_cqi,always-AI,viol_trust,0.060
+f_cqi,always-AI,retention,0.000
+f_cqi,confidence gate,se,−0.222
+f_cqi,confidence gate,viol_trust,0.122
+f_cqi,confidence gate,retention,−0.282
+f_cqi,rule: MCS excess,se,−0.173
+f_cqi,rule: MCS excess,viol_trust,0.071
+f_cqi,rule: MCS excess,retention,−0.174
+f_cqi,"trust state, d = 16",se,−0.104
+f_cqi,"trust state, d = 16",viol_trust,0.115
+f_cqi,"trust state, d = 16",retention,0.002
+f_cqi,256-d reference,se,−0.106
+f_cqi,256-d reference,viol_trust,0.123
+f_cqi,256-d reference,retention,−0.001
+f_cqi,no-memory gate,se,−0.137
+f_cqi,no-memory gate,viol_trust,0.118
+f_cqi,no-memory gate,retention,−0.059
+f_cqi,"safety MLP, 8 steps",se,−0.105
+f_cqi,"safety MLP, 8 steps",viol_trust,0.115
+f_cqi,"safety MLP, 8 steps",retention,0.000
+f_mobility,always-AI,se,0.304
+f_mobility,always-AI,viol_trust,−0.015
+f_mobility,always-AI,retention,0.000
+f_mobility,confidence gate,se,0.169
+f_mobility,confidence gate,viol_trust,−0.011
+f_mobility,confidence gate,retention,0.030
+f_mobility,rule: MCS excess,se,0.106
+f_mobility,rule: MCS excess,viol_trust,0.001
+f_mobility,rule: MCS excess,retention,−0.108
+f_mobility,"trust state, d = 16",se,0.277
+f_mobility,"trust state, d = 16",viol_trust,0.004
+f_mobility,"trust state, d = 16",retention,−0.035
+f_mobility,256-d reference,se,0.278
+f_mobility,256-d reference,viol_trust,0.006
+f_mobility,256-d reference,retention,−0.035
+f_mobility,no-memory gate,se,0.274
+f_mobility,no-memory gate,viol_trust,0.002
+f_mobility,no-memory gate,retention,−0.035
+f_mobility,"safety MLP, 8 steps",se,0.276
+f_mobility,"safety MLP, 8 steps",viol_trust,0.003
+f_mobility,"safety MLP, 8 steps",retention,−0.034
+f_load,always-AI,se,−0.071
+f_load,always-AI,viol_trust,−0.041
+f_load,always-AI,retention,0.000
+f_load,confidence gate,se,0.170
+f_load,confidence gate,viol_trust,−0.022
+f_load,confidence gate,retention,−0.215
+f_load,rule: MCS excess,se,0.247
+f_load,rule: MCS excess,viol_trust,−0.033
+f_load,rule: MCS excess,retention,0.414
+f_load,"trust state, d = 16",se,−0.019
+f_load,"trust state, d = 16",viol_trust,−0.041
+f_load,"trust state, d = 16",retention,0.211
+f_load,256-d reference,se,−0.019
+f_load,256-d reference,viol_trust,−0.042
+f_load,256-d reference,retention,0.214
+f_load,no-memory gate,se,−0.014
+f_load,no-memory gate,viol_trust,−0.036
+f_load,no-memory gate,retention,0.209
+f_load,"safety MLP, 8 steps",se,−0.016
+f_load,"safety MLP, 8 steps",viol_trust,−0.041
+f_load,"safety MLP, 8 steps",retention,0.212

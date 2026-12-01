@@ -1,0 +1,28 @@
+{
+ "cpu": {
+  "CPU(s)": "48",
+  "Model name": "AMD EPYC 9254 24-Core Processor",
+  "Thread(s) per core": "2",
+  "Core(s) per socket": "24",
+  "Socket(s)": "1",
+  "CPU max MHz": "4153.1890",
+  "CPU min MHz": "1500.0000",
+  "NUMA node(s)": "1"
+ },
+ "gpu": [
+  "0, NVIDIA GeForce RTX 5090, 595.71.05, 32607 MiB, 3090 MHz, 575.00 W",
+  "1, NVIDIA GeForce RTX 5090, 595.71.05, 32607 MiB, 3090 MHz, 575.00 W",
+  "2, NVIDIA GeForce RTX 5090, 595.71.05, 32607 MiB, 3090 MHz, 575.00 W"
+ ],
+ "kernel": "6.12.0-124.56.5.el10_1.x86_64",
+ "python": "3.12.12",
+ "versions": {
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "threads": 1,
+  "pid": 3617412,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "driver": "595.71.05"
+ }
+}

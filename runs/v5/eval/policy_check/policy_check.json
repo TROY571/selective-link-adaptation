@@ -1,0 +1,141 @@
+{
+ "data": {
+  "olla": {
+   "episodes": 50,
+   "se": 2.3077833775111607,
+   "bler": 0.11564732142857148,
+   "trust_rate": 0.0,
+   "deferral": 1.0,
+   "viol_trust": NaN,
+   "viol_exec": 0.12064732142857143,
+   "precision": NaN,
+   "recall": 0.0,
+   "se_oracle_mcs": 4.04034912109375
+  },
+  "salad": {
+   "episodes": 50,
+   "se": 1.7493191964285715,
+   "bler": 0.10738839285714286,
+   "trust_rate": 1.0,
+   "deferral": 0.0,
+   "viol_trust": 0.11388392857142857,
+   "viol_exec": 0.11388392857142857,
+   "precision": 0.5584151785714285,
+   "recall": 1.0,
+   "se_oracle_mcs": 4.04034912109375,
+   "mean_est_db": 5.726813793182373,
+   "probes": 5325
+  },
+  "salad_cqi": {
+   "episodes": 50,
+   "se": 1.6336476353236606,
+   "bler": 0.10975446428571434,
+   "trust_rate": 1.0,
+   "deferral": 0.0,
+   "viol_trust": 0.1159375,
+   "viol_exec": 0.1159375,
+   "precision": 0.7394419642857143,
+   "recall": 1.0,
+   "se_oracle_mcs": 4.04034912109375,
+   "mean_est_db": 14.303861618041992
+  },
+  "lts": {
+   "episodes": 50,
+   "se": 2.273809116908482,
+   "bler": 0.308125,
+   "trust_rate": 1.0,
+   "deferral": 0.0,
+   "viol_trust": 0.31912946428571426,
+   "viol_exec": 0.31912946428571426,
+   "precision": 0.70359375,
+   "recall": 1.0,
+   "se_oracle_mcs": 4.04034912109375,
+   "mean_est_db": 11.64631462097168
+  },
+  "lts_v": {
+   "episodes": 50,
+   "se": 2.385130440848214,
+   "bler": 0.28044642857142854,
+   "trust_rate": 1.0,
+   "deferral": 0.0,
+   "viol_trust": 0.29410714285714284,
+   "viol_exec": 0.29410714285714284,
+   "precision": 0.7343973214285714,
+   "recall": 1.0,
+   "se_oracle_mcs": 4.04034912109375,
+   "mean_est_db": 11.934966087341309
+  }
+ },
+ "sigmoid_fit": {
+  "centre_db": [
+   -1.75,
+   0.35,
+   2.2,
+   4.05,
+   5.1,
+   6.15,
+   7.0,
+   8.0,
+   8.45,
+   9.6,
+   10.6,
+   11.65,
+   12.55,
+   13.6,
+   14.6,
+   15.6,
+   16.6,
+   17.45,
+   18.6,
+   19.05,
+   20.0,
+   20.95,
+   22.35,
+   23.3,
+   24.4,
+   25.1
+  ],
+  "scale_db": [
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "step_test": {
+  "salad": {
+   "steps_to_oracle_mean": 5.0,
+   "steps_to_oracle_max": 5.0,
+   "oracle_mcs": 16
+  },
+  "olla_textbook": {
+   "steps_to_oracle_mean": 88.0,
+   "steps_to_oracle_max": 88.0,
+   "oracle_mcs": 16
+  }
+ },
+ "lts_sigma_per_kmh": 0.3913118960624632,
+ "lts_v_sigma_per_kmh": 0.175
+}

@@ -1,0 +1,41 @@
+D1 split check: 13467 generated episodes in data/raw/m2_munich_v5, 13200 selected in data/raw/m2_munich_v5_final; tiles 20.0 m, fractions (0.7, 0.15, 0.15), v5 salt 1, guard 1.5 m; development salt 0
+1. start and guard band in a tile of the episode's split: 13467 of 13467
+2. f_cqi: train / val start tiles shared: 0
+2. f_cqi: train / test start tiles shared: 0
+2. f_cqi: val / test start tiles shared: 0
+2. f_delay: train / val start tiles shared: 0
+2. f_delay: train / test start tiles shared: 0
+2. f_delay: val / test start tiles shared: 0
+2. f_load: train / val start tiles shared: 0
+2. f_load: train / test start tiles shared: 0
+2. f_load: val / test start tiles shared: 0
+2. f_mobility: train / val start tiles shared: 0
+2. f_mobility: train / test start tiles shared: 0
+2. f_mobility: val / test start tiles shared: 0
+2. hard: train / val start tiles shared: 0
+2. hard: train / test start tiles shared: 0
+2. hard: val / test start tiles shared: 0
+2. id: train / val start tiles shared: 0
+2. id: train / test start tiles shared: 0
+2. id: val / test start tiles shared: 0
+2. mild: train / val start tiles shared: 0
+2. mild: train / test start tiles shared: 0
+2. mild: val / test start tiles shared: 0
+3. id/train: 3000 selected (target 3000)
+3. id/val: 500 selected (target 500)
+3. id/test: 500 selected (target 500)
+3. mild/train: 3000 selected (target 3000)
+3. mild/val: 100 selected (target 100)
+3. mild/test: 500 selected (target 500)
+3. hard/train: 3000 selected (target 3000)
+3. hard/val: 100 selected (target 100)
+3. hard/test: 500 selected (target 500)
+3. f_delay/test: 500 selected (target 500)
+3. f_cqi/test: 500 selected (target 500)
+3. f_mobility/test: 500 selected (target 500)
+3. f_load/test: 500 selected (target 500)
+4. selected episodes not accepted or without a verified route: 0
+4. provenance (commit, configuration hash) over all generated episodes: [('0e4b55a6c40176922d875e8e3d5b72d58b726fe2', '3abc0fc1faf7'), ('6c2188307d811ac24ff63660752075f88bc48939', '3abc0fc1faf7')]
+overlap (partition): 6 of 49 v5 test start tiles (12.2%) were test tiles of the development partition (chance level 15%)
+overlap (actual): 5 of 49 v5 test start tiles (10.2%) held a development test start (51 development test start tiles in data/raw/m2_munich_v3s_final,data/raw/m2_munich_v4_shift_final)
+D1 SPLIT CHECK PASSED

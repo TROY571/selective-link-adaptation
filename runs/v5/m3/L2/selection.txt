@@ -1,0 +1,8 @@
+M3 selection, runs/v5/m3/L2 (2026-10-17 19:06:39); rule: largest lambda_prop with se_ai > se_safe and viol_ai_exec >= 1.5 * viol_safe on ID val, seed 0 (plan 12.2, M3 log 4.2; A2.2)
+     name  lam  se_safe    se_ai  viol_safe  viol_ai_exec  loss_safe   loss_ai
+tf_l10_s0 10.0 2.890107 3.019900   0.120016      0.086165    -1.8634 -2.296233
+ tf_l3_s0  3.0 2.890107 3.350482   0.120016      0.125074    -1.8634 -2.295817
+ tf_l1_s0  1.0 2.890107 3.460873   0.120016      0.134679    -1.8634 -2.327778
+tf_l03_s0  0.3 2.890107 3.479800   0.120016      0.212850    -1.8634 -1.644610
+tf_l01_s0  0.1 2.890107 3.505786   0.120016      0.137810    -1.8634 -2.358894
+SELECTED tf_l03_s0

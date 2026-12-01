@@ -1,0 +1,22 @@
+# M3 level-1 proposer (plan 9.3: "a small learned model, for example a GRU or MLP over a short observation window";
+# M3 log 5): an MLP over the last 8 feature steps (40 ms). Every other setting equals the level-2 transformer
+# (configs/proposer/tf_l3.yaml, as run in runs/v3s_confirm.sh), so the two levels differ only in the model.
+# The chain runs/v3s_lvl1.sh overrides root, lambda_prop, seed, name and out.
+#   python scripts/train_proposer.py --config configs/proposer/mlp_w8.yaml
+root: data/raw/m2_munich_v3s_final
+name: mlp_w8_l3_s0
+arch: mlp
+hidden: 64                   # the MLP has two hidden layers of 2 x 64 = 128 units (as the pilot MLP reference)
+layers: 2                    # not used by the MLP
+context_len: 8               # the proposer receives the last 8 steps, zero-padded at the episode start
+mlp_window: 8                # and the MLP reads all 8 of them (flattened)
+objective: exp_loss          # expected stage-one loss (Eq. 13) under the policy
+lambda_prop: 3               # BLER penalty of the proposer's training loss (swept by the chain)
+drop_features: "11,12,14,15" # masked inputs, as for the transformer: OLLA offset, u_safe, speed, family id
+train_family: id             # plan 10.5: train and tune on the in-distribution family only
+dagger_iters: 4
+steps: 3000
+batch: 2048
+lr: 0.002
+warmup: 128
+seed: 0

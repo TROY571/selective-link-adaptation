@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+# ray-traced episodes and model checkpoints are not part of the repository
+data/raw/*
+!data/raw/.gitkeep
+*.h5
+*.pt
+# check outputs that the figure scripts write next to the figures
+runs/v5/report/figures/*.json
+# PDF copies of the figures: the figure scripts write them next to the PNG and SVG files
+runs/v5/report/figures/*.pdf
+runs/v5/m1/*.pdf

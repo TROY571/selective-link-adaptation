@@ -1,0 +1,34 @@
+{
+ "level": "L1",
+ "script": "scripts/v5_gain.py (E46; V5 log 47)",
+ "code_version": "b55ad98e4e3ded3fd9766933bdd0ee76512c3419",
+ "analysis": {
+  "code_version": "7a64e4376d546a6541d3f8b6d39242876b3cf032",
+  "generator": "numpy.random.default_rng",
+  "seed": 0,
+  "resamples": 2000,
+  "numpy": "2.5.3",
+  "analysis_out": "runs/v5/analysis/L1"
+ },
+ "inputs": {
+  "evaluation_files": 97,
+  "frozen_list": "runs/v5/eval/SHA256_EVAL.csv",
+  "main_csv": "runs/v5/analysis/L1/main.csv",
+  "records": "runs/v5/eval/L1/records"
+ },
+ "numpy": "2.5.3",
+ "threads": {
+  "OMP_NUM_THREADS": "8",
+  "MKL_NUM_THREADS": "8",
+  "OPENBLAS_NUM_THREADS": "8",
+  "NUMEXPR_NUM_THREADS": "8"
+ },
+ "rows": 175,
+ "checks": {
+  "1_frozen_inputs": true,
+  "2_draws_and_environment": true,
+  "3_se_equals_main_csv_exactly": true,
+  "4_olla_gain_zero": true
+ },
+ "elapsed_s": 7
+}

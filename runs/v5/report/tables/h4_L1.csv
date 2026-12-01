@@ -1,0 +1,15 @@
+family,competitor,A(d=16) - A(competitor),one-sided 95 % bound
+id,confidence gate,"1.066 [0.758, 1.484]",0.784
+id,rule: NACK rate,"0.104 [0.072, 0.135]",0.077
+mild,confidence gate,"0.766 [0.538, 1.080]",0.563
+mild,rule: NACK rate,"0.008 [−0.036, 0.043]",−0.031
+hard,confidence gate,"0.801 [0.519, 1.172]",0.544
+hard,rule: NACK rate,"−0.096 [−0.216, 0.003]",−0.196
+f_delay,confidence gate,"0.699 [0.517, 0.952]",0.535
+f_delay,rule: NACK rate,"−0.083 [−0.146, −0.025]",−0.134
+f_cqi,confidence gate,"0.724 [0.546, 0.968]",0.561
+f_cqi,rule: NACK rate,"−0.204 [−0.304, −0.121]",−0.289
+f_mobility,confidence gate,"0.807 [0.566, 1.156]",0.596
+f_mobility,rule: NACK rate,"0.076 [0.035, 0.112]",0.043
+f_load,confidence gate,"1.205 [0.878, 1.603]",0.923
+f_load,rule: NACK rate,"0.130 [0.093, 0.170]",0.098

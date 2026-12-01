@@ -1,0 +1,122 @@
+{
+ "purpose": "V5 log 66: could the late completion of A2.1's replay check have affected the data used?",
+ "d1": "runs/v5/data/episodes.csv",
+ "root": "data/raw/m2_munich_v5_final",
+ "families": [
+  "id",
+  "mild",
+  "hard",
+  "f_delay",
+  "f_cqi",
+  "f_mobility",
+  "f_load"
+ ],
+ "per_family": 30,
+ "checksums": {
+  "files": 13200,
+  "equal_to_d1": 13200,
+  "same_inode_as_d1_file": 13200,
+  "mtime_first": "2026-10-16 05:24:19",
+  "mtime_last": "2026-10-17 17:44:46",
+  "timezone": "CEST",
+  "seconds": 5.2
+ },
+ "replay": {
+  "episodes": 210,
+  "bit_identical_all_fields": 210,
+  "replay_check_verdict_true": 210,
+  "fields": [
+   "u_safe",
+   "u_ai",
+   "u_executed",
+   "kappa",
+   "harq",
+   "se_realized",
+   "cqi_report_db",
+   "olla_offset_db",
+   "features"
+  ],
+  "per_field": {
+   "u_safe": {
+    "episodes_bit_identical": 210,
+    "elements_bytes_diff": 0,
+    "elements_value_diff": 0,
+    "max_abs": 0.0
+   },
+   "u_ai": {
+    "episodes_bit_identical": 210,
+    "elements_bytes_diff": 0,
+    "elements_value_diff": 0,
+    "max_abs": 0.0
+   },
+   "u_executed": {
+    "episodes_bit_identical": 210,
+    "elements_bytes_diff": 0,
+    "elements_value_diff": 0,
+    "max_abs": 0.0
+   },
+   "kappa": {
+    "episodes_bit_identical": 210,
+    "elements_bytes_diff": 0,
+    "elements_value_diff": 0,
+    "max_abs": 0.0
+   },
+   "harq": {
+    "episodes_bit_identical": 210,
+    "elements_bytes_diff": 0,
+    "elements_value_diff": 0,
+    "max_abs": 0.0
+   },
+   "se_realized": {
+    "episodes_bit_identical": 210,
+    "elements_bytes_diff": 0,
+    "elements_value_diff": 0,
+    "max_abs": 0.0
+   },
+   "cqi_report_db": {
+    "episodes_bit_identical": 210,
+    "elements_bytes_diff": 0,
+    "elements_value_diff": 0,
+    "max_abs": 0.0
+   },
+   "olla_offset_db": {
+    "episodes_bit_identical": 210,
+    "elements_bytes_diff": 0,
+    "elements_value_diff": 0,
+    "max_abs": 0.0
+   },
+   "features": {
+    "episodes_bit_identical": 210,
+    "elements_bytes_diff": 0,
+    "elements_value_diff": 0,
+    "max_abs": 0.0
+   }
+  },
+  "seconds": 878.0,
+  "comparison": "replay value cast to the stored dtype, bytes compared; values with NaN equal NaN; and the uncast values equal (max_abs 0)"
+ },
+ "replay_code_paths": [
+  "src/sim",
+  "src/labels",
+  "src/proposer",
+  "src/phy",
+  "src/io",
+  "scripts/validate_traces.py"
+ ],
+ "replay_code_unchanged_since_generation_commit": {
+  "0e4b55a6c40176922d875e8e3d5b72d58b726fe2": true,
+  "6c2188307d811ac24ff63660752075f88bc48939": true
+ },
+ "d1_last_commit": "7e8e5bcedad766621e11b6428c2c11980d1613a6 2026-10-17 18:44:16 +0200",
+ "device": "cuda:0",
+ "gpu": "NVIDIA GeForce RTX 5090",
+ "cuda_visible_devices": "0",
+ "torch": "2.11.0+cu128",
+ "sionna": "2.2.0",
+ "numpy": "2.5.3",
+ "python": "3.12.12",
+ "host": "lab245",
+ "commit": "4ff268819bc7043f40284a9ea86a1a09a012c098",
+ "start": "2026-10-21 20:05:55",
+ "end": "2026-10-21 20:20:38"
+}

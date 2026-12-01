@@ -1,0 +1,15 @@
+family,gate,metric,point_undefined_seeds,resamples_with_undefined_seeds,resamples_undefined
+id,always_safe,viol_trust,1,2000,2000
+id,always_safe,precision,1,2000,2000
+mild,always_safe,viol_trust,1,2000,2000
+mild,always_safe,precision,1,2000,2000
+hard,always_safe,viol_trust,1,2000,2000
+hard,always_safe,precision,1,2000,2000
+f_delay,always_safe,viol_trust,1,2000,2000
+f_delay,always_safe,precision,1,2000,2000
+f_cqi,always_safe,viol_trust,1,2000,2000
+f_cqi,always_safe,precision,1,2000,2000
+f_mobility,always_safe,viol_trust,1,2000,2000
+f_mobility,always_safe,precision,1,2000,2000
+f_load,always_safe,viol_trust,1,2000,2000
+f_load,always_safe,precision,1,2000,2000

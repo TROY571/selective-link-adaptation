@@ -1,0 +1,43 @@
+{
+ "level": "L2",
+ "tag": "s0",
+ "frozen": "runs/v5/eval/L2/s0",
+ "out": "runs/v5/tests/identity/run/L2/s0",
+ "start": "2026-10-22 01:59:11",
+ "code_version_frozen": "b5ab1f2d1a5029673729e5c5b83711a41541615e",
+ "code_unchanged": true,
+ "head": "047220f3b2c9c74fb14cddf323924a5aedd98cbc",
+ "info_diff_stat": "configs/v5/study.yaml | 1 +\n scripts/v5_paths.py   | 2 ++\n 2 files changed, 3 insertions(+)",
+ "environment": {
+  "python": "3.12.12",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "cudnn": 91900,
+  "numpy": "2.5.3",
+  "pandas": "3.0.6",
+  "gpu": "NVIDIA GeForce RTX 5090, 595.71.05"
+ },
+ "checkpoints": {
+  "gates": 14,
+  "differ": [],
+  "proposer_sha256_equal": true
+ },
+ "command": "/home/<user>/masterC/.venv/bin/python scripts/v5_eval.py --level L2 --mode tag --group h1 --tag s0 --max-copies 8 --out runs/v5/tests/identity/run/L2/s0 --deterministic",
+ "eval_exit": 0,
+ "eval_seconds": 2239.3,
+ "comparison": {
+  "arrays": 2947,
+  "arrays_new": 2947,
+  "missing": [],
+  "extra": [],
+  "arrays_differ": [],
+  "n_arrays_differ": 0,
+  "files_equal": {
+   "operating.csv": true,
+   "sweep.csv": true
+  },
+  "meta_fields_differ": []
+ },
+ "identical": true,
+ "end": "2026-10-22 02:36:32"
+}

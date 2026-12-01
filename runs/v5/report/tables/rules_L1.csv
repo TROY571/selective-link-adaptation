@@ -1,0 +1,18 @@
+hypothesis,rule,point,one-sided 95 % bound,95 % interval,threshold,verdict,episode bootstrap agrees,R4
+H2,1: relative reduction of Viol_trust against always-AI,0.416,0.390,"[0.387, 0.434]",0.25,supported,True,Viol_trust(always-AI)/alpha = 2.37; reduction implied by alpha 0.577
+H3,2: gain retention,1.097,1.054,"[1.050, 1.190]",0.50,supported,True,
+H1,3: d* on id,48,,"d* at share 0.7: 48, 0.9: 64",d* <= 16,not supported,True,"testable: ['E1', 'E2', 'E3']"
+H1,3: d* on mild,32,,"d* at share 0.7: 20, 0.9: None",d* <= 16,not supported,True,"testable: ['E1', 'E2', 'E3']"
+H1,3: d* on hard,128,,"d* at share 0.7: 64, 0.9: None",d* <= 16,not supported,True,"testable: ['E1', 'E2', 'E3']"
+H1,3: d* on f_delay,,,"d* at share 0.7: 128, 0.9: None",d* <= 16,not supported,True,"testable: ['E1', 'E2', 'E3']"
+H1,3: d* on f_cqi,20,,"d* at share 0.7: 16, 0.9: 48",d* <= 16,not supported,True,"testable: ['E2', 'E3']"
+H1,3: d* on f_mobility,32,,"d* at share 0.7: 20, 0.9: 48",d* <= 16,not supported,True,"testable: ['E1', 'E2', 'E3']"
+H1,3: d* on f_load,48,,"d* at share 0.7: 48, 0.9: 64",d* <= 16,not supported,True,"testable: ['E1', 'E2', 'E3']"
+H4,holds on id,,,,bound > 0 against both competitors,holds,,"competitors: confidence, heuristic_nack"
+H4,holds on mild,,,,bound > 0 against both competitors,does not hold,,"competitors: confidence, heuristic_nack"
+H4,holds on hard,,,,bound > 0 against both competitors,does not hold,,"competitors: confidence, heuristic_nack"
+H4,holds on f_delay,,,,bound > 0 against both competitors,does not hold,,"competitors: confidence, heuristic_nack"
+H4,holds on f_cqi,,,,bound > 0 against both competitors,does not hold,,"competitors: confidence, heuristic_nack"
+H4,holds on f_mobility,,,,bound > 0 against both competitors,holds,,"competitors: confidence, heuristic_nack"
+H4,holds on f_load,,,,bound > 0 against both competitors,holds,,"competitors: confidence, heuristic_nack"
+H4,supported iff it holds under mild and hard,,,,,not supported,True,

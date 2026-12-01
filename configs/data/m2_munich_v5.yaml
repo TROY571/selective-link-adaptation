@@ -1,0 +1,312 @@
+# M2 trace generation — Sionna 2.2 built-in scene "munich".
+# Scenario families share the city map; the shift comes from harder
+# mobility / feedback / interference parameters (plan §7.2).
+experiment:
+  name: m2_munich_v5     # A2 confirmatory study (completely new data, revision 1); was m2_munich_v3s = v3 SCALE-UP = the confirmatory dataset (M2 log 17, M5 log 10-13): families of v3 (plan 7.2),
+                          # plan 7.3 scale, FRESH episodes (own base seed, own routes) - nothing shared with the pilot.
+  out_dir: data/raw
+  seed: 20261018          # A2.1: the first base seed from 20261016 upward without a seed collision (scripts/v5_seed_check.py --search); was v3s: new base seed -> episode seeds, routes, speeds and feedback draws all differ from the pilot
+
+scene:
+  name: munich            # any sionna.rt.scene.<name>: munich, etoile, florence, san_francisco, simple_street_canyon, ...
+  ground_ids: null        # auto-detect ground mesh; override e.g. [mesh-ground]
+  mask_cell_m: 2.0        # raster of the outdoor (walkable) mask
+  ue_height_m: 1.5
+  # 19-site layout whose density, nominal height and per-TRxP power follow the
+  # ITU-R M.2412 Dense Urban-eMBB macro layer (Config A: ISD 200 m, h_BS 25 m,
+  # 44 dBm per TRxP per 20 MHz). Adaptations (NOT a reproduction of the ITU
+  # evaluation): 3.5 GHz instead of 4 GHz; 1 omnidirectional TRxP per site
+  # instead of 3 sectorised TRxPs (per-site power therefore 4.77 dB lower than
+  # a 3-TRxP site; changes the spatial interference distribution, NOT assumed
+  # to be a bound); finite 19-site network without wrap-around; sites realised
+  # on the nearest rooftop (nominal ISD 200 m, actual distances reported by
+  # scripts/analyze_layout.py); outdoor UEs only; fixed serving link (no handover).
+  # Centre site = serving TRxP; 18 ring TRxPs = potential co-channel interferers.
+  layout:
+    type: hex
+    center_xy: [-68.0, -86.0]   # first drop = feasible drop closest to this point
+    isd_m: 200.0
+    rings: 2                    # every drop: centre + 2 rings = 19 TRxPs
+    # Independent NETWORK DROPS (1 BS - 1 UE per episode, no handover): each drop is a
+    # complete 2-ring hex layout with its own centre / orientation; the serving TRxP is
+    # the drop centre, the other 18 TRxPs are its co-channel interferers. A drop is
+    # feasible only if ALL 19 sites lie on the built-up city (no BS on the empty ground
+    # plane beyond the OSM cut-off). Episodes are stratified over drops (1/num each).
+    drops:
+      num: 7
+      min_sep_m: 100.0          # drop centres >= 100 m apart (farthest-point selection)
+      rotations_deg: [0, 10, 20, 30, 40, 50]
+      search_step_m: 20.0
+      # every ideal site needs a snap_to_rooftop roof (12..30 m within 50 m)
+      min_density: 0.35         # building density >= 35 % in a 300 m x 300 m window
+      density_radius_m: 150.0
+      list: null                # null = select deterministically from the scene
+      # episodes per drop proportional to its usable area (uniform UE density): accessible,
+      # 35-350 m, A3 (-3 dB) area in k m2 from scripts/serving_area.py (2026-09-30)
+      episode_weights: [10.1, 4.8, 6.9, 15.0, 13.8, 10.6, 3.7]
+    rotation_deg: 0.0
+    bs_height_m: 25.0           # reference height AGL; realised z_TX = max(25, roof + 3) m (range reported)
+    min_roof_clearance_m: 3.0
+    interferer_power_dbm: null  # null = same as serving BS
+    snap_to_rooftop: {radius_m: 50.0, min_roof_m: 12.0, max_roof_m: 30.0}   # nearest ordinary rooftop (12..30 m; no church/tower roofs)
+  association: best_server      # start cells must have the serving TRxP as strongest RSRP
+  # Fixed association inside the NR handover hysteresis (Event A3 offset 3 dB, TS 38.331):
+  # at the start AND along the whole route the serving RSRP must be >= strongest other
+  # TRxP - 3 dB, i.e. no handover would be triggered during the episode (PathSolver-verified).
+  association_margin_db: -3.0
+  route_association_margin_db: -3.0
+  # Along the route (decision 2026-10-01, revised after the preflight): the serving link is
+  # fixed (handover not studied) and short outages are KEPT (a vehicle may pass a
+  # neighbour-dominated corner / shadow; dead ends allowed). A route is rejected only if
+  # the L3-filtered margin stays below the A3 hysteresis for > route_ttt_ms = 1 s, i.e.
+  # longer than an RLF timer (T310 = 1000 ms typical) -> a real UE would have
+  # re-established on another cell. Fully unconstrained routes (tried first) put 26-50 %
+  # of the opportunities in a neighbour's cell and drove the oracle to MCS 2 in 45-52 % of
+  # mild/hard slots, i.e. a degenerate LA dataset.
+  enforce_route_association: true
+  # Revised 2026-10-01 (v2 run 2): neighbour dominance is bounded like a radio-link failure,
+  # not like a handover trigger (handover is not modelled; a3_ok / a3_below_frac are stored
+  # per episode as descriptors): reject only if the L3-filtered margin stays below -3 dB for
+  # >= 1 s (T310 = 1000 ms). The 320 ms A3 TTT rule (run 1) together with the 5 % outage
+  # rule rejected 25-43 % of the generated episodes and left 425/2100 without a frozen route.
+  route_ttt_ms: 1000.0          # planning (radio-map pre-screen): L3-filtered margin < -3 dB for >= 1 s -> reject
+  verify_start_pathsolver: true   # planning: PathSolver verifies the start (PG window + margin). false = radio-map only
+                                  # (~1 GB VRAM per planner instead of ~15 GB; intended for the scale-up, see log §10)
+  verify_route_pathsolver: false  # planning: PathSolver verifies the START only (PG window + margin); the route
+                                  # A3 statistic is computed exactly on the traced episode (meta/a3_ok), the
+                                  # route-point PathSolver check rejected < 1 % of candidates at ~5 s/route
+  meas_period_ms: 40.0          # L1 RSRP measurement period before L3 filtering
+  a3_ttt_ms: 320.0              # handover only if the L3-filtered margin stays below -3 dB for >= TTT (TS 38.331)
+  l3_filter_a: 0.5              # L3 filter coefficient (filterCoefficient k=4 -> a = 1/2^(k/4) = 0.5)
+
+radio:
+  carrier_frequency_hz: 3.5e9
+  subcarrier_spacing_hz: 30000.0
+  num_subcarriers: 1024   # as in the Sionna LinkAdaptation tutorial / M1
+  num_ofdm_symbols: 13
+  symbols_per_slot: 14
+  bs_power_dbm: 45.9      # M.2412 Dense Urban: 44 dBm per 20 MHz -> scaled to 30.72 MHz
+  noise_figure_db: 7.0     # M.2412 UE noise figure
+  temperature_k: 290.0     # -174 dBm/Hz thermal noise
+  num_bs_ant_rows: 1
+  num_bs_ant_cols: 1
+  num_ut_ant: 1
+  bs_pattern: iso         # omnidirectional serving (and interfering) BS
+  ut_pattern: dipole
+
+rt:
+  max_depth: 5
+  samples_per_src: 1000000
+  max_num_paths_per_src: 2000000    # per-source path buffer, shared by all receivers of one trace call.
+                                    # diag_rt_sampling.py: needs >= ~3e5 per receiver, else paths are silently
+                                    # dropped (slot-to-slot PG jumps); x19 Tx bounds GPU memory -> 4 rx per call
+  los: true
+  specular_reflection: true
+  diffuse_reflection: false
+  refraction: false
+  diffraction: true      # Sionna RT >= 1.2 wedge diffraction: needed for NLoS side streets
+  edge_diffraction: false
+  diffraction_lit_region: true
+  seed: 42
+  max_rx_per_trace: 4     # receivers per PathSolver call (1024 rx/call: 18% of slots lost all paths)
+  deterministic: false
+
+radio_map:               # RadioMapSolver map per site -> candidate episode start cells
+  enabled: true
+  cell_size_m: 2.0
+  samples_per_tx: 20000000
+  pg_margin_db: 3.0
+  cache_dir: data/processed/radio_maps
+
+labels:
+  mcs_table_index: 2      # PDSCH Table 5.1.3.1-2 (256QAM); BLER tables exist for MCS 2..27
+  mcs_category: 1
+  mcs_min: 2
+  mcs_max: 27
+  bler_target: 0.1
+  lambda_bler: 10.0
+  margin: 0.0
+  eesm_beta_table: data/processed/eesm_beta_table_v2.json   # v2: TBLER-domain fit vs decoder AWGN curve (calibrate_eesm.py --fit-tbler); v1 fit: runs/eesm_calibration/eesm_beta_table_fitted.json
+  bler_table: data/processed/bler_tables/PDSCH_table2_cat1_exact.json   # Sionna-format, exact-CBS curves v2 (OLLA/ILLA internal model)
+  exact_tbler_table: data/processed/bler_tables/exact_tbler_13312re.json  # labels: exact operating-point TBLER (build_exact_tables.py, validated by phy_recheck.py)
+  # L2S mapping of the oracle grids (src/labels/l2s.py; research log §10): per-code-block MIESM
+  # (BICM-MI per modulation order, one scale per MCS, CB BLER from the exact CB curves,
+  # TBLER = 1 - prod(1 - BLER_c)); fitted on seed-11 RT channels, verified on seed 7
+  # (scripts/eesm_diag.py / eesm_analyze.py). tb_eesm = Sionna's TB-level EESM (run 1 labels).
+  l2s_model: cb_miesm
+  l2s_params: data/processed/l2s_params_v3.json
+  l2s_mi_table: data/processed/bicm_mi_gray_qam.npz
+  snr_db_min: -10.0
+  snr_db_max: 40.0
+
+route:                   # episode start / heading selection
+  strata_tile_m: 50.0     # starts stratified over 50 m tiles x 5 dB PG bins -> whole usable map covered
+  strata_pg_bin_db: 5.0
+  transition_min_db: 10.0 # "transition" routes head towards a >=10 dB PG change reachable in the episode
+  transition_extra_m: 3.0 #   (building shadow edge / LoS-NLoS corner), from the RadioMapSolver map
+  transition_heading_jitter_deg: 15.0
+  transition_reach_vehicle_m: 60.0     # shadow edge searched along the street within 60 m
+  transition_reach_pedestrian_m: 20.0
+  split_whole_route: false             # split by START tile (routes up to ~71 m cross tiles): start-grouped, realisation-separated same-map evaluation
+  split_tiles: true       # splits by START location: each 20 m map tile belongs to one split (stable hash);
+  split_tile_m: 20.0      #   starts of different splits >= 3 m apart (guard); routes may share streets
+  split_fracs: [0.70, 0.15, 0.15]   # train / val / test
+  split_salt: 1           # A2.1 revision 2: a new tile partition, independent of the development
+                          # study's test tiles (measured: 15 % of the new test tiles were old test tiles = chance)
+  split_guard_m: 1.5      # +-1.5 m guard band at tile borders -> train/val/test points >= 3 m apart
+  min_start_spacing_m: 1.0          # Poisson-disk spacing of starts ... (v3s: 5 -> 1 m, M2 log 18.3: at the plan 7.3 scale 5 m placed
+                                    # only 179/500 ID test starts, 2 m 426/500, 1 m 500/500 and 3000/3000; split tiles unchanged)
+  spacing_scope: global             # ... per (family, split) over all drops
+  roads:                  # accessible road space reconstructed from the building geometry (src/sim/roads.py)
+    vehicle_min_kmh: 7.0  # >= 7 km/h: vehicle / cyclist on the roadway, heading along the street axis
+    min_clearance_m: 1.0  # accessible: >= 1 m from facades ...
+    min_component_m2: 2000.0   # ... and part of a connected open area >= 2000 m2 (no enclosed courtyards)
+    lane_clearance_m: 2.0 # roadway: >= 2 m from facades (sidewalk excluded)
+    min_road_width_m: 6.0
+    max_road_width_m: 30.0     # Altstadt streets are <= ~20 m wide; open squares (34-84 m) are pedestrian space, not roadway
+    min_coherence: 0.5    # street-like (not an open square / junction interior)
+    axis_sigma_m: 6.0
+    width_window_m: 16.0
+    max_avoid_turn_deg: 180.0   # vehicles steer (look-ahead 6 m, <= 20 deg/m, turn at junctions); dead ends are allowed (vehicle turns around), not rejected
+
+episode:
+  # TIME BASE (fixed): an episode is N = num_slots transmission opportunities (plan 7.3)
+  # every step_ms = 5 ms (10 slots at 30 kHz, = CSI periodicity slots10). Each opportunity
+  # is one 0.5 ms PDSCH slot with fixed resources, ray traced at the UE position of that
+  # opportunity with intra-slot Doppler; between opportunities the UE moves and this link
+  # sends no data (resources used by implicit other users). Episode = 1024 x 5 ms = 5.12 s,
+  # route length = speed x 5.115 s (not a free parameter). Timestamps t_k = k*step_ms.
+  # CQI/HARQ delays and Markov interference are counted in opportunities (x 5 ms).
+  num_slots: 1024
+  step_ms: 5.0
+  episodes_per_batch: 8   # episodes (x num_slots receivers) traced together
+  feature_window: 8
+  warmup_slots: 128       # (steps = 640 ms) OLLA transient (offset 0 -> ~+7 dB, measured on the preflight); excluded from statistics only, all slots stored
+  heading_noise_deg_per_s: 10.0
+  start_candidates: 16
+  start_max_rounds: 6
+  route_check_stride: 32
+  route_max_rounds: 10
+  route_candidates: 24    # candidate routes per episode and round, pre-screened on the radio map (all 19 TRxPs)
+  routes_file: data/processed/routes/m2_munich_v5.npz   # frozen routes (scripts/plan_routes.py); null = plan on the fly
+
+storage:
+  # compressed channel record (per OFDM symbol x 8-subcarrier subband, float16 dB):
+  # allows re-applying EESM / BLER tables later without ray tracing (~3.4 MB/episode)
+  sinr_subband_size: 8
+
+# Episode acceptance (decided 2026-10-01; evaluated on the generated episode after the
+# 128-opportunity warm-up; a rejected episode gets a new route, up to max_attempts):
+#  * physical outage = opportunity where even MCS 2 misses 10 % TBLER (oracle TBLER(MCS2) > 0.1)
+#    - share <= 15 %    (revised 2026-10-01, run 2: the 5 % limit of run 1 rejected 22/43/36 %
+#      of the generated ID/mild/hard episodes - the outage rule was the only binding rule -
+#      and biased the data toward cell-centre routes; physical outage at the cell edge of an
+#      86 %-loaded omni network is realistic and is what the gate must learn to defer in)
+#    - longest run <= 1000 ms (NR RLM: an out-of-sync indication is evaluated over ~200 ms
+#      (TS 38.133) and radio-link failure is declared only when T310 (1000 ms typical,
+#      TS 38.331) expires; RLF / re-establishment is not modelled, so an episode must not
+#      contain an outage that would have caused it)
+#  * no single oracle (loss-argmin) MCS on more than 45 % of the evaluated opportunities
+#    (an episode dominated by one action - e.g. always MCS 27 near the BS or MCS 2 at the
+#    edge - carries almost no link-adaptation signal; cf. DRLLA: static episodes collapse
+#    to a single MCS)
+#  * prescreen: a radio-map surrogate (large-scale SINR x random interferer states ->
+#    AWGN 10 % thresholds) rejects candidate routes predicted above 80 % of these limits
+#    before any ray tracing
+acceptance:
+  max_outage_frac: 0.15       # run 1: 0.05
+  max_outage_run_ms: 1000.0   # run 1: 200
+  max_oracle_mcs_share: 0.45
+  prescreen: true
+  prescreen_margin: 1.0       # surrogate pre-screen at the rule limits (0.8 left ~30% of specs unplaceable); the exact rules are applied after generation
+  max_attempts: 4
+  target_accepted: {train: 3000, val: 100, test: 500}   # exact final sizes: top-up
+                            # (scripts/topup_list.py) + first-N-accepted selection (scripts/select_final.py), runs/finalize_exact.sh;
+                            # a family may override it with families.<fam>.target_accepted (ID val = 500, M5 log 13.6)
+  redraw_rounds: 10         # planning rounds (x route_candidates) for an on-the-fly re-draw during generation; = route_max_rounds
+                            # (was 4: 284 of ~2,300 v3s re-draws ended on an unverified route, M2 log 18.9; the first 4 rounds are unchanged)
+
+baseline: {type: olla, delta_up: 1.0, offset_min: -20.0, offset_max: 20.0}
+proposer: {type: trend_illa_placeholder, optimism_db: 0.0, max_extrapolation_db: 3.0}   # M2 placeholder; M3 replaces it
+behavior: {kappa_prob: 0.0}   # 0 = always-safe executed-feedback OLLA tracker
+
+# Interference activity: per interfering TRxP an independent two-state Markov
+# chain, step = 1 slot (0.5 ms), a = p_on = P(off->on), b = p_off = P(on->off),
+# initial state drawn from the stationary law a/(a+b). "on" = the TRxP transmits
+# on the same PRBs as the studied link during that slot (full-band).
+# p_on = a/(a+b), L_on = 1/b, L_off = 1/a slots, lag-1 correlation rho1 = 1-a-b:
+#   id   a=0.10 b=0.10 -> p_on 0.500, L_on 10.0, L_off 10.0, rho1 0.80, mean active 9.0 / 18
+#   mild a=0.20 b=0.09 -> p_on 0.690, L_on 11.1, L_off  5.0, rho1 0.71, mean active 12.4
+#   hard a=0.30 b=0.05 -> p_on 0.857, L_on 20.0, L_off  3.3, rho1 0.65, mean active 15.4
+# Main experiment: joint shift (load and temporal structure change together).
+# Factor attribution is a separate 2x2 (p_on x rho1) control experiment with
+# a = p_on(1-rho1), b = (1-p_on)(1-rho1), levels fixed before looking at results.
+# Mobility realism: the UE area (<= 200 m around the centre site, Marienplatz /
+# Frauenkirche) is largely the Altstadt pedestrian zone with 30/50 km/h streets
+# around it. Speeds are therefore capped at 50 km/h. Shift difficulty comes from
+# channel aging = speed x CQI age (ID <= 30 km/h x 2 ms <= 1.7 cm; mild <= 50 km/h
+# x 4 ms <= 5.6 cm; hard <= 50 km/h x 10 ms <= 13.9 cm, i.e. the same aging as the
+# earlier 100 km/h x 5 ms), CQI bias/noise, interferer load and shadow-edge routes.
+families:
+  id:
+    splits: {train: 3040, val: 100, test: 510}   # plan 7.3 (>= 3000 / >= 500 ACCEPTED: ~0.6 % stay rejected after all re-draws, M2 log 18)
+    target_accepted: {val: 500}   # ID val = the tuning set (lr, convergence, alpha threshold): 500 accepted
+    speed_kmh: [3.0, 30.0]
+    ue: {min_dist_m: 35.0, max_dist_m: 350.0, pg_min_db: -140.0, pg_max_db: -60.0}   # 350 m: inside the complete 2-ring network (ring 2 at 346-400 m); beyond it the finite network has no BS -> artificial best-server area
+    feedback: {cqi_delay: {choices: [1, 2, 3]}, harq_delay: 1, cqi_noise_std_db: [0.5, 1.5], cqi_bias_db: 0.0, cqi_quant_db: 0.0}   # v3 plan 7.2: per episode CQI age 5/10/15 ms, noise U[0.5,1.5] dB; HARQ 5 ms; no bias
+    route: {transition_frac: 0.3}
+    interference: {enabled: true, p_on: 0.10, p_off: 0.10}    # neighbour load 50%, mean burst 10 steps (50 ms)
+  mild:
+    splits: {train: 3040, val: 100, test: 510}   # plan 7.3 (>= 3000 / >= 500 ACCEPTED: ~0.6 % stay rejected after all re-draws, M2 log 18)
+    speed_kmh: [30.0, 50.0]      # vehicles at the inner-city limits (Tempo 30 zones .. 50 km/h urban default)
+    ue: {min_dist_m: 35.0, max_dist_m: 350.0, pg_min_db: -140.0, pg_max_db: -60.0}   # 350 m: inside the complete 2-ring network (ring 2 at 346-400 m); beyond it the finite network has no BS -> artificial best-server area
+    # MILD SHIFT (revised 2026-10-02, "mild v3"): exactly TWO factors differ from ID, as the plan's 7.2 asks
+    # ("the mild-shift family perturbs one or two of these factors, e.g. increasing mobility or adding CQI
+    # bias"): (1) mobility 30-50 km/h (above), (2) an optimistic CQI bias of +0.5..1.5 dB. CQI age, CQI noise,
+    # HARQ delay, interferer load and the transition-route share are those of ID. The first mild family
+    # (CQI age 10 ms, noise 1.5 dB, load 69 %, i.e. five factors) is archived in
+    # ~/masterC_archive/20261002_mild_5factor/. The frozen mild routes are reused (same speeds).
+    feedback: {cqi_delay: {choices: [1, 2, 3]}, harq_delay: 1, cqi_noise_std_db: [0.5, 1.5], cqi_bias_db: [0.5, 1.5], cqi_quant_db: 0.0}   # v3: delay / noise = ID ranges; bias = shift factor 2
+    route: {transition_frac: 0.3}
+    interference: {enabled: true, p_on: 0.10, p_off: 0.10}    # = ID: load 50%, mean burst 10 steps (50 ms)
+  hard:
+    splits: {train: 3040, val: 100, test: 510}   # plan 7.3 (>= 3000 / >= 500 ACCEPTED: ~0.6 % stay rejected after all re-draws, M2 log 18)
+    speed_kmh: [40.0, 50.0]      # realistic upper bound for this old-town scene (no 80-120 km/h roads here)
+    ue: {min_dist_m: 35.0, max_dist_m: 350.0, pg_min_db: -140.0, pg_max_db: -60.0}
+    feedback: {cqi_delay: {choices: [4, 6]}, harq_delay: 2, cqi_noise_std_db: [2.0, 3.0], cqi_bias_db: [1.5, 3.0], cqi_quant_db: 1.0}  # v3: CQI age 20/30 ms, HARQ 10 ms, noise U[2,3] dB - all beyond the ID ranges
+    route: {transition_frac: 0.5}
+    interference: {enabled: true, p_on: 0.30, p_off: 0.05}    # load ~86%, bursts ~20 steps (100 ms), idle gaps ~3 steps (15 ms)
+  # V4 single-factor shift families (plan amendment A1.4; V4 log 2.1): ONE factor group at the hard setting, everything
+  # else at the ID values of configs/data/m2_munich_v3s.yaml. Test only. Same scene, drops, routes planner, acceptance.
+  f_delay:
+    # feedback delay at the hard setting: CQI delay {4, 6}, HARQ delay 2, CQI quantisation 1 dB
+    splits: {test: 510}            # test only: the gates are trained on ID (plan 10.5); first 500 accepted are kept
+    speed_kmh: [3.0, 30.0]
+    ue: {min_dist_m: 35.0, max_dist_m: 350.0, pg_min_db: -140.0, pg_max_db: -60.0}
+    feedback: {cqi_delay: {choices: [4, 6]}, harq_delay: 2, cqi_noise_std_db: [0.5, 1.5], cqi_bias_db: 0.0, cqi_quant_db: 1.0}
+    route: {transition_frac: 0.3}
+    interference: {enabled: true, p_on: 0.10, p_off: 0.10}
+  f_cqi:
+    # CQI quality at the hard setting: noise std 2-3 dB, optimistic bias 1.5-3 dB
+    splits: {test: 510}            # test only: the gates are trained on ID (plan 10.5); first 500 accepted are kept
+    speed_kmh: [3.0, 30.0]
+    ue: {min_dist_m: 35.0, max_dist_m: 350.0, pg_min_db: -140.0, pg_max_db: -60.0}
+    feedback: {cqi_delay: {choices: [1, 2, 3]}, harq_delay: 1, cqi_noise_std_db: [2.0, 3.0], cqi_bias_db: [1.5, 3.0], cqi_quant_db: 0.0}
+    route: {transition_frac: 0.3}
+    interference: {enabled: true, p_on: 0.10, p_off: 0.10}
+  f_mobility:
+    # mobility at the hard setting: 40-50 km/h, transition-route share 0.5
+    splits: {test: 510}            # test only: the gates are trained on ID (plan 10.5); first 500 accepted are kept
+    speed_kmh: [40.0, 50.0]
+    ue: {min_dist_m: 35.0, max_dist_m: 350.0, pg_min_db: -140.0, pg_max_db: -60.0}
+    feedback: {cqi_delay: {choices: [1, 2, 3]}, harq_delay: 1, cqi_noise_std_db: [0.5, 1.5], cqi_bias_db: 0.0, cqi_quant_db: 0.0}
+    route: {transition_frac: 0.5}
+    interference: {enabled: true, p_on: 0.10, p_off: 0.10}
+  f_load:
+    # interferer load at the hard setting: p_on 0.30, p_off 0.05 (load ~86 %, bursts ~20 steps)
+    splits: {test: 510}            # test only: the gates are trained on ID (plan 10.5); first 500 accepted are kept
+    speed_kmh: [3.0, 30.0]
+    ue: {min_dist_m: 35.0, max_dist_m: 350.0, pg_min_db: -140.0, pg_max_db: -60.0}
+    feedback: {cqi_delay: {choices: [1, 2, 3]}, harq_delay: 1, cqi_noise_std_db: [0.5, 1.5], cqi_bias_db: 0.0, cqi_quant_db: 0.0}
+    route: {transition_frac: 0.3}
+    interference: {enabled: true, p_on: 0.30, p_off: 0.05}

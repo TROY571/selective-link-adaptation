@@ -1,0 +1,56 @@
+# The confirmatory study (plan amendment A2, revision 1: completely new): the ONE place where its paths are written.
+# Every v5 chain and script reads this file through scripts/v5_paths.py, which checks it before anything runs.
+# Nothing outside runs/v5 and the new data set is read or written by the study.
+# Paths are relative to the repository root; the same file is on every side of the one history.
+study: v5
+out: runs/v5                         # every v5 output lives under this folder and nowhere else
+alpha_file: runs/v5/alpha.txt        # A2.5: OLLA's violation rate on the new ID val, written before any gate is evaluated
+proposer_table: runs/v5/m3/test      # A2.2: the 15 proposers per level on the test sets (scripts/v5_proposer_table.py; V5 log 44-45)
+
+data:
+  config: configs/data/m2_munich_v5.yaml
+  generate_root: data/raw/m2_munich_v5   # generation output (stage 2 of runs/v5_data.sh)
+  root: data/raw/m2_munich_v5_final  # the new data set after the exact-size selection (lab245 only)
+  families: [id, mild, hard, f_delay, f_cqi, f_mobility, f_load]
+  train_family: id                   # plan 10.5: every model trains on ID train and is tuned on ID val
+  ablation_families: [id, mild, hard]
+  sizes:                             # accepted episodes per split (A2.1); checked by v5_paths.py --require data
+    id: {train: 3000, val: 500, test: 500}
+    mild: {train: 3000, val: 100, test: 500}
+    hard: {train: 3000, val: 100, test: 500}
+    f_delay: {test: 500}
+    f_cqi: {test: 500}
+    f_mobility: {test: 500}
+    f_load: {test: 500}
+
+levels:
+  L2:                                # the main proposer level (A2.2): 32-step transformer
+    proposers: runs/v5/m3/L2         # 15 trained proposers; the selected one is named in selection.txt ("SELECTED <name>")
+    selection: runs/v5/m3/L2/selection.txt
+    gates_dir: runs/v5/gates/L2      # checkpoints <gates_dir>/<type>_s<k>
+    eval_dir: runs/v5/eval/L2        # thresholds (ID val), roll-outs (test) per seed tag s<k>
+    gates: {trust_d2: 96, trust_d4: 96, trust_d8: 96, trust_d12: 96, trust_d16: 96, trust_d20: 96, trust_d24: 96,
+            trust_d32: 96, trust_d48: 96, trust_d64: 96, trust_d128: 96, trust_d256: 96, current_only: 96, safety_mlp: 10}
+    ablations: {no_harq_d16: 32, no_harq_d64: 32, no_olla_d16: 32, no_olla_d64: 32,
+                no_safe_state_d16: 32, no_safe_state_d64: 32, no_meta_d16: 32, no_meta_d64: 32}
+  L1:                                # the secondary proposer level (A2.2): 8-step MLP
+    proposers: runs/v5/m3/L1
+    selection: runs/v5/m3/L1/selection.txt
+    gates_dir: runs/v5/gates/L1
+    eval_dir: runs/v5/eval/L1
+    gates: {trust_d2: 96, trust_d4: 96, trust_d8: 96, trust_d12: 96, trust_d16: 96, trust_d20: 96, trust_d24: 96,
+            trust_d32: 96, trust_d48: 96, trust_d64: 96, trust_d128: 96, trust_d256: 96, current_only: 96, safety_mlp: 10}
+    ablations: {}
+
+h1:                                  # A2.8
+  reference: trust_d256
+  anchor: current_only
+  sequence: [128, 64, 48, 32, 24, 20, 16, 12, 8, 4, 2]
+  share_min: 0.8
+  s_max: 0.01
+  v_max: 0.01
+  primary_level: L2                  # A2.8: every rule is decided on ID test with the main proposer (level 2); level 1 is secondary
+gate_h2_h3_h4: trust_d16             # "the trust-state gate" of rules 1-2 and H4 (A2.8)
+rule1_min_relative_reduction: 0.25
+rule2_min_retention: 0.5
+bootstrap: {resamples: 2000, unit: start_tile, seed_level: true}

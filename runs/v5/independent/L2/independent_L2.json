@@ -1,0 +1,27 @@
+{
+ "level": "L2",
+ "manifest": "/home/<user>/masterC/configs/v5/study.yaml",
+ "eval_dir": "/home/<user>/masterC/runs/v5/eval/L2",
+ "records": "/home/<user>/masterC/runs/v5/eval/L2/records",
+ "registered_out": "/home/<user>/masterC/runs/v5/analysis/L2",
+ "resamples": 2000,
+ "sizes": [
+  16,
+  24,
+  32
+ ],
+ "heuristic": "heuristic_excess",
+ "anchor": "current_only",
+ "reference": "trust_d256",
+ "gate": "trust_d16",
+ "se_olla_fixed_scale": 2.2448061714172365,
+ "percentile_method": "numpy.percentile default (linear)",
+ "mc": {
+  "seed": 20261022,
+  "draws": 1000,
+  "ddof": 1
+ },
+ "numpy": "2.5.3",
+ "undefined_per_seed_values": {},
+ "elapsed_s": 16
+}

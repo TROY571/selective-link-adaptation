@@ -1,0 +1,35 @@
+{
+ "args": {
+  "root": "data/raw/m2_munich_v5_final",
+  "proposer": "runs/v5/m3/L2/tf_l03_s0/best.pt",
+  "gates": [
+   "confidence",
+   "heuristic_excess",
+   "heuristic_nack",
+   "heuristic_offset",
+   "trust_d2=runs/v5/gates/L2/trust_d2_s0/gate.pt",
+   "trust_d4=runs/v5/gates/L2/trust_d4_s0/gate.pt",
+   "trust_d8=runs/v5/gates/L2/trust_d8_s0/gate.pt",
+   "trust_d12=runs/v5/gates/L2/trust_d12_s0/gate.pt",
+   "trust_d16=runs/v5/gates/L2/trust_d16_s0/gate.pt",
+   "trust_d20=runs/v5/gates/L2/trust_d20_s0/gate.pt",
+   "trust_d24=runs/v5/gates/L2/trust_d24_s0/gate.pt",
+   "trust_d32=runs/v5/gates/L2/trust_d32_s0/gate.pt",
+   "trust_d48=runs/v5/gates/L2/trust_d48_s0/gate.pt",
+   "trust_d64=runs/v5/gates/L2/trust_d64_s0/gate.pt",
+   "trust_d128=runs/v5/gates/L2/trust_d128_s0/gate.pt",
+   "trust_d256=runs/v5/gates/L2/trust_d256_s0/gate.pt",
+   "current_only=runs/v5/gates/L2/current_only_s0/gate.pt",
+   "safety_mlp=runs/v5/gates/L2/safety_mlp_s0/gate.pt",
+   "no_harq_d16=runs/v5/gates/L2/no_harq_d16_s0/gate.pt",
+   "no_harq_d64=runs/v5/gates/L2/no_harq_d64_s0/gate.pt",
+   "no_olla_d16=runs/v5/gates/L2/no_olla_d16_s0/gate.pt",
+   "no_olla_d64=runs/v5/gates/L2/no_olla_d64_s0/gate.pt",
+   "no_safe_state_d16=runs/v5/gates/L2/no_safe_state_d16_s0/gate.pt",
+   "no_safe_state_d64=runs/v5/gates/L2/no_safe_state_d64_s0/gate.pt",
+   "no_meta_d16=runs/v5/gates/L2/no_meta_d16_s0/gate.pt",
+   "no_meta_d64=runs/v5/gates/L2/no_meta_d64_s0/gate.pt"
+  ]
+ },
+ "note": "input of the M7 profilers (V5 log 38): the selected proposer and the seed-0 checkpoint of every A2.4 gate type, from the v5 manifest and record D2"
+}

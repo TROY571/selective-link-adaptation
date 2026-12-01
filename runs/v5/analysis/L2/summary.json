@@ -1,0 +1,355 @@
+{
+ "level": "L2",
+ "primary_level": "L2",
+ "boot": 2000,
+ "bootstrap_seed": 0,
+ "alpha": 0.120015625,
+ "sequence": [
+  128,
+  64,
+  48,
+  32,
+  24,
+  20,
+  16,
+  12,
+  8,
+  4,
+  2
+ ],
+ "reference": "trust_d256",
+ "anchor": "current_only",
+ "gate_h2_h3_h4": "trust_d16",
+ "families": [
+  "id",
+  "mild",
+  "hard",
+  "f_delay",
+  "f_cqi",
+  "f_mobility",
+  "f_load"
+ ],
+ "share_min": 0.8,
+ "s_max": 0.01,
+ "v_max": 0.01,
+ "H2": {
+  "rule": "1 / H2",
+  "gate": "trust_d16",
+  "statistic": "relative reduction of Viol_trust against always-AI",
+  "point": 0.517626598989154,
+  "q05": 0.47743519786228106,
+  "lo": 0.47317214897114046,
+  "hi": 0.5523307140022773,
+  "threshold": 0.25,
+  "R4_viol_ai_over_alpha": 2.5577956739263863,
+  "R4_reduction_implied_by_alpha": 0.609038356662425,
+  "undefined_resamples": 0,
+  "supported": true,
+  "episode_bootstrap_supported": true,
+  "agree": true
+ },
+ "H3": {
+  "rule": "2 / H3",
+  "gate": "trust_d16",
+  "statistic": "gain retention (SE - SE_OLLA) / (SE_AI - SE_OLLA)",
+  "point": 1.0051743878230837,
+  "q05": 0.9764736016844576,
+  "lo": 0.9745901879807253,
+  "hi": 1.0573772435727646,
+  "threshold": 0.5,
+  "undefined_resamples": 0,
+  "supported": true,
+  "episode_bootstrap_supported": true,
+  "agree": true
+ },
+ "H1": {
+  "id": {
+   "d_star": 32,
+   "d_star_share_0.7": 20,
+   "d_star_share_0.9": 48,
+   "testable": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rule": "primary (all three endpoints must be powered)",
+   "verdict": "not supported",
+   "episode_bootstrap": {
+    "d_star": 24,
+    "d_star_share_0.7": 16,
+    "d_star_share_0.9": 48,
+    "testable": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "rule": "primary (all three endpoints must be powered)",
+    "verdict": "not supported"
+   },
+   "agree": true
+  },
+  "mild": {
+   "d_star": 32,
+   "d_star_share_0.7": 20,
+   "d_star_share_0.9": 48,
+   "testable": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rule": "secondary (unpowered endpoints left out)",
+   "verdict": "not supported",
+   "episode_bootstrap": {
+    "d_star": 32,
+    "d_star_share_0.7": 20,
+    "d_star_share_0.9": 48,
+    "testable": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "rule": "secondary (unpowered endpoints left out)",
+    "verdict": "not supported"
+   },
+   "agree": true
+  },
+  "hard": {
+   "d_star": 128,
+   "d_star_share_0.7": 128,
+   "d_star_share_0.9": null,
+   "testable": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rule": "secondary (unpowered endpoints left out)",
+   "verdict": "not supported",
+   "episode_bootstrap": {
+    "d_star": 128,
+    "d_star_share_0.7": 128,
+    "d_star_share_0.9": null,
+    "testable": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "rule": "secondary (unpowered endpoints left out)",
+    "verdict": "not supported"
+   },
+   "agree": true
+  },
+  "f_delay": {
+   "d_star": null,
+   "d_star_share_0.7": null,
+   "d_star_share_0.9": null,
+   "testable": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rule": "secondary (unpowered endpoints left out)",
+   "verdict": "not supported",
+   "episode_bootstrap": {
+    "d_star": null,
+    "d_star_share_0.7": 128,
+    "d_star_share_0.9": null,
+    "testable": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "rule": "secondary (unpowered endpoints left out)",
+    "verdict": "not supported"
+   },
+   "agree": true
+  },
+  "f_cqi": {
+   "d_star": 16,
+   "d_star_share_0.7": 12,
+   "d_star_share_0.9": 32,
+   "testable": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rule": "secondary (unpowered endpoints left out)",
+   "verdict": "supported",
+   "episode_bootstrap": {
+    "d_star": 16,
+    "d_star_share_0.7": 12,
+    "d_star_share_0.9": 32,
+    "testable": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "rule": "secondary (unpowered endpoints left out)",
+    "verdict": "supported"
+   },
+   "agree": true
+  },
+  "f_mobility": {
+   "d_star": 48,
+   "d_star_share_0.7": 20,
+   "d_star_share_0.9": 64,
+   "testable": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rule": "secondary (unpowered endpoints left out)",
+   "verdict": "not supported",
+   "episode_bootstrap": {
+    "d_star": 32,
+    "d_star_share_0.7": 20,
+    "d_star_share_0.9": 64,
+    "testable": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "rule": "secondary (unpowered endpoints left out)",
+    "verdict": "not supported"
+   },
+   "agree": true
+  },
+  "f_load": {
+   "d_star": 48,
+   "d_star_share_0.7": 32,
+   "d_star_share_0.9": 64,
+   "testable": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "rule": "secondary (unpowered endpoints left out)",
+   "verdict": "not supported",
+   "episode_bootstrap": {
+    "d_star": 48,
+    "d_star_share_0.7": 24,
+    "d_star_share_0.9": 48,
+    "testable": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "rule": "secondary (unpowered endpoints left out)",
+    "verdict": "not supported"
+   },
+   "agree": true
+  },
+  "decision": "not supported"
+ },
+ "H4": {
+  "competitors": [
+   "confidence",
+   "heuristic_excess"
+  ],
+  "heuristic_choice_on_id_val": [
+   {
+    "gate": "heuristic_excess",
+    "se": 3.244537388392857,
+    "viol": 0.1089773652901537,
+    "feasible": true
+   },
+   {
+    "gate": "heuristic_nack",
+    "se": 3.009588727678572,
+    "viol": 0.1272756128028177,
+    "feasible": false
+   },
+   {
+    "gate": "heuristic_offset",
+    "se": 3.21496875,
+    "viol": 0.1193997233913892,
+    "feasible": true
+   }
+  ],
+  "families": {
+   "id": true,
+   "mild": false,
+   "hard": false,
+   "f_delay": false,
+   "f_cqi": false,
+   "f_mobility": true,
+   "f_load": false
+  },
+  "supported": false,
+  "episode_bootstrap_supported": false,
+  "agree": true
+ },
+ "decide": "tile bootstrap (A2.9); the episode bootstrap is the sensitivity",
+ "checks": {
+  "temperature_scaling_monotone_on_candidates": false,
+  "temperature_scaling_note": "A2.10 / A1.6: the scaled thresholds give the same decisions when every candidate lies inside the clipping range",
+  "seeds": {
+   "trust_d2": 96,
+   "trust_d4": 96,
+   "trust_d8": 96,
+   "trust_d12": 96,
+   "trust_d16": 96,
+   "trust_d20": 96,
+   "trust_d24": 96,
+   "trust_d32": 96,
+   "trust_d48": 96,
+   "trust_d64": 96,
+   "trust_d128": 96,
+   "trust_d256": 96,
+   "current_only": 96,
+   "safety_mlp": 10,
+   "no_harq_d16": 32,
+   "no_harq_d64": 32,
+   "no_olla_d16": 32,
+   "no_olla_d64": 32,
+   "no_safe_state_d16": 32,
+   "no_safe_state_d64": 32,
+   "no_meta_d16": 32,
+   "no_meta_d64": 32
+  },
+  "ablation_families": {
+   "no_harq_d16": [
+    "id",
+    "mild",
+    "hard"
+   ],
+   "no_harq_d64": [
+    "id",
+    "mild",
+    "hard"
+   ],
+   "no_olla_d16": [
+    "id",
+    "mild",
+    "hard"
+   ],
+   "no_olla_d64": [
+    "id",
+    "mild",
+    "hard"
+   ],
+   "no_safe_state_d16": [
+    "id",
+    "mild",
+    "hard"
+   ],
+   "no_safe_state_d64": [
+    "id",
+    "mild",
+    "hard"
+   ],
+   "no_meta_d16": [
+    "id",
+    "mild",
+    "hard"
+   ],
+   "no_meta_d64": [
+    "id",
+    "mild",
+    "hard"
+   ]
+  }
+ },
+ "code_version": "7a64e4376d546a6541d3f8b6d39242876b3cf032",
+ "numpy": "2.5.3",
+ "elapsed_s": 2967
+}

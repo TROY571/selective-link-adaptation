@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "selective-link-adaptation"
+version = "0.2.0"
+description = "Selective link adaptation with a minimal risk-sufficient trust state (MSc thesis, DTU, 2026)"
+requires-python = ">=3.11"
+dependencies = ["sionna>=2.2.0", "h5py", "pyyaml", "numpy", "pandas", "matplotlib", "pytest"]
+
+[tool.setuptools.packages.find]
+include = ["src*"]

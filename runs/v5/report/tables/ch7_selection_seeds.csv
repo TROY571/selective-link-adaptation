@@ -1,0 +1,7 @@
+level,seed,selected_lambda
+L2,0,0.3
+L2,1,0.1
+L2,2,0.3
+L1,0,1.0
+L1,1,1.0
+L1,2,0.3

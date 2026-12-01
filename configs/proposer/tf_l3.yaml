@@ -1,0 +1,19 @@
+# M3 main proposer: small transformer, lambda_prop 3 (M3 log 2.4)
+# python scripts/train_proposer.py --config configs/proposer/tf_l3.yaml
+# NOTE: pilot default; the confirmatory chains pass the v3s root, lambda_prop, seed, name and out.
+root: data/raw/m2_munich_v2
+name: tf_l3_s0
+arch: transformer
+hidden: 64
+layers: 2
+context_len: 32
+objective: exp_loss          # expected stage-one loss (Eq. 13) under the policy
+lambda_prop: 3             # BLER penalty of the proposer's training loss
+drop_features: "11,12,14,15"   # masked inputs: OLLA offset, u_safe, speed, family id
+train_family: id             # plan 10.5: train and tune on the in-distribution family only
+dagger_iters: 4
+steps: 3000
+batch: 2048
+lr: 0.002
+warmup: 128
+seed: 0

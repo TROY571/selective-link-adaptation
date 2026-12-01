@@ -1,0 +1,5 @@
+bootstrap,rule,gate,statistic,point,q05,lo,hi,threshold,R4_viol_ai_over_alpha,R4_reduction_implied_by_alpha,undefined_resamples,supported
+tile,1 / H2,trust_d16,relative reduction of Viol_trust against always-AI,0.517626598989154,0.47743519786228106,0.47317214897114046,0.5523307140022773,0.25,2.5577956739263863,0.609038356662425,0,True
+tile,2 / H3,trust_d16,gain retention (SE - SE_OLLA) / (SE_AI - SE_OLLA),1.0051743878230837,0.9764736016844576,0.9745901879807253,1.0573772435727646,0.5,,,0,True
+episode,1 / H2,trust_d16,relative reduction of Viol_trust against always-AI,0.517626598989154,0.5084387671563954,0.5068607578731279,0.527903730408959,0.25,2.5577956739263863,0.609038356662425,0,True
+episode,2 / H3,trust_d16,gain retention (SE - SE_OLLA) / (SE_AI - SE_OLLA),1.0051743878230837,0.9963454189352811,0.9945962080146821,1.0169846766127175,0.5,,,0,True

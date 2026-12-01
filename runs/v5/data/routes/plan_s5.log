@@ -1,0 +1,146 @@
+[routes] shard 5/13: [('hard', 'train')] (3040 episodes)
+jitc_llvm_init(): LLVM API initialization failed ..
+[scene] munich loaded, outdoor cells 62.5% (9.2s), device=cuda:0
+[site 0] serving BS at [-80.5999984741211, -63.599998474121094, 25.0], 18 interferers at [[-184.60000610351562, -225.60000610351562, 25.0], [15.399999618530273, -237.60000610351562, 25.0], [117.4000015258789, -61.599998474121094, 25.0], [33.400001525878906, 136.39999389648438, 25.0], [-178.60000610351562, 106.4000015258789, 25.0], [-276.6000061035156, -63.599998474121094, 25.0], [-274.6000061035156, -409.6000061035156, 25.0], [-64.5999984741211, -425.6000061035156, 25.0], [119.4000015258789, -409.6000061035156, 25.0], [219.39999389648438, -237.60000610351562, 25.0], [319.3999938964844, -63.599998474121094, 25.0], [219.39999389648438, 110.4000015258789, 25.0], [127.4000015258789, 282.3999938964844, 25.0], [-80.5999984741211, 282.3999938964844, 25.0], [-276.6000061035156, 290.3999938964844, 25.0], [-380.6000061035156, 110.4000015258789, 25.0], [-480.6000061035156, -65.5999984741211, 25.0], [-382.6000061035156, -239.60000610351562, 25.0]]
+[roads] accessible 1034k m2, roadway 182k m2
+[routes] rejections: {'no_prescreen': 12, 'pathsolver': 3}
+[routes] 64/3040 (94s) site 0
+[routes] rejections: {'no_prescreen': 40, 'pathsolver': 16}
+[routes] 128/3040 (260s) site 0
+[routes] rejections: {'no_prescreen': 52, 'pathsolver': 10}
+[routes] 192/3040 (449s) site 0
+[routes] rejections: {'no_prescreen': 101, 'pathsolver': 10}
+[routes] 256/3040 (735s) site 0
+[warn] 2 routes failed after 10 rounds: ['munich_hard_train_01853', 'munich_hard_train_02020']
+[routes] rejections: {'no_prescreen': 137, 'pathsolver': 18}
+[routes] 318/3040 (1087s) site 0
+[warn] 7 routes failed after 10 rounds: ['munich_hard_train_02058', 'munich_hard_train_02168', 'munich_hard_train_02290', 'munich_hard_train_02374', 'munich_hard_train_02380', 'munich_hard_train_02388', 'munich_hard_train_02413']
+[routes] rejections: {'no_prescreen': 179, 'pathsolver': 14}
+[routes] 375/3040 (1520s) site 0
+[warn] 9 routes failed after 10 rounds: ['munich_hard_train_02471', 'munich_hard_train_02522', 'munich_hard_train_02585', 'munich_hard_train_02592', 'munich_hard_train_02612', 'munich_hard_train_02747', 'munich_hard_train_02785', 'munich_hard_train_02817', 'munich_hard_train_02863']
+[routes] rejections: {'no_prescreen': 204, 'pathsolver': 31}
+[routes] 430/3040 (2012s) site 0
+[warn] 3 routes failed after 10 rounds: ['munich_hard_train_02881', 'munich_hard_train_02901', 'munich_hard_train_02959']
+[routes] rejections: {'no_prescreen': 76, 'pathsolver': 9}
+[routes] 452/3040 (2194s) site 0
+[site 1] serving BS at [199.39999389648438, -3.5999999046325684, 25.0], 18 interferers at [[237.39999389648438, -193.60000610351562, 25.0], [381.3999938964844, -69.5999984741211, 25.0], [353.3999938964844, 124.4000015258789, 25.0], [151.39999389648438, 154.39999389648438, 25.0], [-8.600000381469727, 52.400001525878906, 25.0], [45.400001525878906, -135.60000610351562, 25.0], [269.3999938964844, -397.6000061035156, 25.0], [419.3999938964844, -267.6000061035156, 25.0], [575.4000244140625, -139.60000610351562, 25.0], [537.4000244140625, 46.400001525878906, 25.0], [501.3999938964844, 240.39999389648438, 25.0], [317.3999938964844, 322.3999938964844, 26.200000762939453], [143.39999389648438, 390.3999938964844, 25.0], [-22.600000381469727, 262.3999938964844, 25.0], [-176.60000610351562, 132.39999389648438, 25.0], [-142.60000610351562, -69.5999984741211, 25.0], [-106.5999984741211, -261.6000061035156, 25.0], [85.4000015258789, -329.6000061035156, 25.0]]
+[warn] 1 routes failed after 10 rounds: ['munich_hard_train_00385']
+[routes] rejections: {'no_prescreen': 42, 'pathsolver': 8}
+[routes] 515/3040 (2445s) site 1
+[warn] 3 routes failed after 10 rounds: ['munich_hard_train_00899', 'munich_hard_train_01345', 'munich_hard_train_01574']
+[routes] rejections: {'no_prescreen': 107, 'pathsolver': 11}
+[routes] 576/3040 (2912s) site 1
+[warn] 6 routes failed after 10 rounds: ['munich_hard_train_01777', 'munich_hard_train_01859', 'munich_hard_train_02238', 'munich_hard_train_02276', 'munich_hard_train_02345', 'munich_hard_train_02492']
+[routes] rejections: {'no_prescreen': 204, 'pathsolver': 12}
+[routes] 634/3040 (3651s) site 1
+[warn] 9 routes failed after 10 rounds: ['munich_hard_train_02683', 'munich_hard_train_02737', 'munich_hard_train_02765', 'munich_hard_train_02777', 'munich_hard_train_02846', 'munich_hard_train_02859', 'munich_hard_train_02872', 'munich_hard_train_02912', 'munich_hard_train_03019']
+[routes] rejections: {'no_prescreen': 160, 'pathsolver': 13}
+[routes] 658/3040 (4188s) site 1
+[site 2] serving BS at [-300.6000061035156, -83.5999984741211, 25.0], 18 interferers at [[-232.60000610351562, -271.6000061035156, 25.0], [-98.5999984741211, -123.5999984741211, 25.0], [-172.60000610351562, 92.4000015258789, 25.0], [-378.6000061035156, 110.4000015258789, 25.0], [-492.6000061035156, -47.599998474121094, 25.0], [-428.6000061035156, -233.60000610351562, 25.0], [-166.60000610351562, -461.6000061035156, 25.0], [-36.599998474121094, -293.6000061035156, 25.0], [93.4000015258789, -153.60000610351562, 25.0], [17.399999618530273, 18.399999618530273, 29.0], [-46.599998474121094, 226.39999389648438, 25.0], [-232.60000610351562, 272.3999938964844, 25.0], [-454.6000061035156, 294.3999938964844, 33.0], [-566.5999755859375, 138.39999389648438, 25.0], [-676.5999755859375, -15.600000381469727, 25.299999237060547], [-626.5999755859375, -195.60000610351562, 25.0], [-558.5999755859375, -389.6000061035156, 25.0], [-370.6000061035156, -419.6000061035156, 25.0]]
+[routes] rejections: {'no_prescreen': 10, 'pathsolver': 12}
+[routes] 722/3040 (4272s) site 2
+[routes] rejections: {'no_prescreen': 15, 'pathsolver': 5}
+[routes] 786/3040 (4360s) site 2
+[routes] rejections: {'no_prescreen': 49, 'pathsolver': 13}
+[routes] 850/3040 (4524s) site 2
+[warn] 3 routes failed after 10 rounds: ['munich_hard_train_01895', 'munich_hard_train_01989', 'munich_hard_train_02120']
+[routes] rejections: {'no_prescreen': 85, 'pathsolver': 13}
+[routes] 911/3040 (4746s) site 2
+[warn] 2 routes failed after 10 rounds: ['munich_hard_train_02704', 'munich_hard_train_02902']
+[routes] rejections: {'no_prescreen': 127, 'pathsolver': 19}
+[routes] 973/3040 (5049s) site 2
+[routes] rejections: {'no_prescreen': 4, 'pathsolver': 2}
+[routes] 976/3040 (5063s) site 2
+[site 3] serving BS at [35.400001525878906, 12.399999618530273, 26.799999237060547], 18 interferers at [[-22.600000381469727, -171.60000610351562, 25.0], [167.39999389648438, -137.60000610351562, 25.0], [235.39999389648438, 48.400001525878906, 25.0], [107.4000015258789, 204.39999389648438, 25.0], [-88.5999984741211, 170.39999389648438, 25.0], [-156.60000610351562, -17.600000381469727, 25.0], [-120.5999984741211, -353.6000061035156, 25.0], [99.4000015258789, -325.6000061035156, 25.0], [297.3999938964844, -289.6000061035156, 25.0], [365.3999938964844, -101.5999984741211, 25.0], [431.3999938964844, 76.4000015258789, 25.0], [305.3999938964844, 238.39999389648438, 25.0], [163.39999389648438, 398.3999938964844, 25.0], [-20.600000381469727, 358.3999938964844, 25.0], [-218.60000610351562, 322.3999938964844, 25.0], [-286.6000061035156, 134.39999389648438, 25.0], [-354.6000061035156, -53.599998474121094, 25.0], [-226.60000610351562, -205.60000610351562, 25.0]]
+[routes] rejections: {'no_prescreen': 6, 'pathsolver': 4}
+[routes] 1040/3040 (5127s) site 3
+[routes] rejections: {'no_prescreen': 7, 'pathsolver': 11}
+[routes] 1104/3040 (5200s) site 3
+[routes] rejections: {'no_prescreen': 13, 'pathsolver': 6}
+[routes] 1168/3040 (5284s) site 3
+[routes] rejections: {'no_prescreen': 22, 'pathsolver': 11}
+[routes] 1232/3040 (5399s) site 3
+[routes] rejections: {'no_prescreen': 50, 'pathsolver': 9}
+[routes] 1296/3040 (5556s) site 3
+[routes] rejections: {'no_prescreen': 54, 'pathsolver': 12}
+[routes] 1360/3040 (5736s) site 3
+[warn] 1 routes failed after 10 rounds: ['munich_hard_train_01720']
+[routes] rejections: {'no_prescreen': 77, 'pathsolver': 16}
+[routes] 1423/3040 (5955s) site 3
+[routes] rejections: {'no_prescreen': 84, 'pathsolver': 22}
+[routes] 1487/3040 (6186s) site 3
+[warn] 3 routes failed after 10 rounds: ['munich_hard_train_02226', 'munich_hard_train_02234', 'munich_hard_train_02442']
+[routes] rejections: {'no_prescreen': 150, 'pathsolver': 20}
+[routes] 1548/3040 (6534s) site 3
+[warn] 4 routes failed after 10 rounds: ['munich_hard_train_02493', 'munich_hard_train_02563', 'munich_hard_train_02576', 'munich_hard_train_02767']
+[routes] rejections: {'no_prescreen': 164, 'pathsolver': 20}
+[routes] 1608/3040 (6912s) site 3
+[warn] 8 routes failed after 10 rounds: ['munich_hard_train_02780', 'munich_hard_train_02788', 'munich_hard_train_02870', 'munich_hard_train_02922', 'munich_hard_train_02979', 'munich_hard_train_02982', 'munich_hard_train_03013', 'munich_hard_train_03035']
+[routes] rejections: {'no_prescreen': 233, 'pathsolver': 18}
+[routes] 1663/3040 (7387s) site 3
+[site 4] serving BS at [-200.60000610351562, -23.600000381469727, 25.0], 18 interferers at [[-298.6000061035156, -199.60000610351562, 25.0], [-100.5999984741211, -195.60000610351562, 25.0], [1.399999976158142, -23.600000381469727, 29.0], [-100.5999984741211, 150.39999389648438, 25.0], [-300.6000061035156, 150.39999389648438, 25.0], [-400.6000061035156, -23.600000381469727, 25.0], [-398.6000061035156, -367.6000061035156, 25.0], [-196.60000610351562, -383.6000061035156, 25.0], [-8.600000381469727, -383.6000061035156, 25.0], [99.4000015258789, -197.60000610351562, 25.0], [197.39999389648438, -23.600000381469727, 25.0], [99.4000015258789, 150.39999389648438, 26.100000381469727], [-0.6000000238418579, 322.3999938964844, 25.0], [-196.60000610351562, 326.3999938964844, 25.0], [-400.6000061035156, 322.3999938964844, 25.0], [-500.6000061035156, 150.39999389648438, 25.0], [-598.5999755859375, -19.600000381469727, 25.0], [-500.6000061035156, -197.60000610351562, 25.0]]
+[routes] rejections: {'no_prescreen': 14, 'pathsolver': 4}
+[routes] 1727/3040 (7472s) site 4
+[routes] rejections: {'no_prescreen': 39, 'pathsolver': 9}
+[routes] 1791/3040 (7619s) site 4
+[routes] rejections: {'no_prescreen': 29, 'pathsolver': 8}
+[routes] 1855/3040 (7744s) site 4
+[routes] rejections: {'no_prescreen': 47, 'pathsolver': 6}
+[routes] 1919/3040 (7899s) site 4
+[routes] rejections: {'no_prescreen': 68, 'pathsolver': 12}
+[routes] 1983/3040 (8096s) site 4
+[routes] rejections: {'no_prescreen': 82, 'pathsolver': 9}
+[routes] 2047/3040 (8319s) site 4
+[routes] rejections: {'no_prescreen': 76, 'pathsolver': 8}
+[routes] 2111/3040 (8518s) site 4
+[warn] 2 routes failed after 10 rounds: ['munich_hard_train_02250', 'munich_hard_train_02339']
+[routes] rejections: {'no_prescreen': 97, 'pathsolver': 15}
+[routes] 2173/3040 (8738s) site 4
+[warn] 2 routes failed after 10 rounds: ['munich_hard_train_02613', 'munich_hard_train_02621']
+[routes] rejections: {'no_prescreen': 103, 'pathsolver': 13}
+[routes] 2235/3040 (8970s) site 4
+[warn] 1 routes failed after 10 rounds: ['munich_hard_train_02772']
+[routes] rejections: {'no_prescreen': 123, 'pathsolver': 11}
+[routes] 2298/3040 (9236s) site 4
+[routes] rejections: {'no_prescreen': 17, 'pathsolver': 4}
+[routes] 2304/3040 (9273s) site 4
+[site 5] serving BS at [19.399999618530273, -83.5999984741211, 25.0], 18 interferers at [[-80.5999984741211, -249.60000610351562, 25.0], [123.4000015258789, -259.6000061035156, 25.0], [223.39999389648438, -81.5999984741211, 25.0], [119.4000015258789, 86.4000015258789, 25.0], [-80.5999984741211, 90.4000015258789, 25.0], [-180.60000610351562, -83.5999984741211, 25.0], [-178.60000610351562, -433.6000061035156, 25.0], [19.399999618530273, -429.6000061035156, 27.299999237060547], [223.39999389648438, -443.6000061035156, 25.0], [319.3999938964844, -257.6000061035156, 25.0], [443.3999938964844, -99.5999984741211, 25.0], [319.3999938964844, 92.4000015258789, 25.0], [219.39999389648438, 262.3999938964844, 25.0], [19.399999618530273, 262.3999938964844, 25.0], [-180.60000610351562, 262.3999938964844, 25.0], [-280.6000061035156, 90.4000015258789, 25.0], [-380.6000061035156, -83.5999984741211, 25.0], [-280.6000061035156, -255.60000610351562, 25.0]]
+[routes] rejections: {'no_prescreen': 0, 'pathsolver': 11}
+[routes] 2368/3040 (9313s) site 5
+[routes] rejections: {'no_prescreen': 3, 'pathsolver': 17}
+[routes] 2432/3040 (9373s) site 5
+[routes] rejections: {'no_prescreen': 9, 'pathsolver': 14}
+[routes] 2496/3040 (9444s) site 5
+[routes] rejections: {'no_prescreen': 4, 'pathsolver': 14}
+[routes] 2560/3040 (9502s) site 5
+[routes] rejections: {'no_prescreen': 21, 'pathsolver': 12}
+[routes] 2624/3040 (9586s) site 5
+[routes] rejections: {'no_prescreen': 28, 'pathsolver': 28}
+[routes] 2688/3040 (9703s) site 5
+[routes] rejections: {'no_prescreen': 33, 'pathsolver': 25}
+[routes] 2752/3040 (9818s) site 5
+[routes] rejections: {'no_prescreen': 27, 'pathsolver': 19}
+[routes] 2801/3040 (9912s) site 5
+[site 6] serving BS at [117.4000015258789, -61.599998474121094, 25.0], 18 interferers at [[187.39999389648438, -251.60000610351562, 25.0], [317.3999938964844, -95.5999984741211, 25.0], [247.39999389648438, 90.4000015258789, 25.0], [53.400001525878906, 128.39999389648438, 25.0], [-76.5999984741211, -29.600000381469727, 25.0], [-4.599999904632568, -221.60000610351562, 25.0], [255.39999389648438, -439.6000061035156, 25.0], [383.3999938964844, -289.6000061035156, 25.0], [513.4000244140625, -133.60000610351562, 25.0], [445.3999938964844, 54.400001525878906, 25.0], [355.3999938964844, 248.39999389648438, 25.0], [179.39999389648438, 278.3999938964844, 25.0], [-16.600000381469727, 312.3999938964844, 25.0], [-136.60000610351562, 156.39999389648438, 25.0], [-272.6000061035156, 8.399999618530273, 25.0], [-210.60000610351562, -175.60000610351562, 25.0], [-148.60000610351562, -363.6000061035156, 25.0], [59.400001525878906, -407.6000061035156, 25.0]]
+[warn] 2 routes failed after 10 rounds: ['munich_hard_train_00692', 'munich_hard_train_01078']
+[routes] rejections: {'no_prescreen': 105, 'pathsolver': 12}
+[routes] 2863/3040 (10288s) site 6
+[warn] 24 routes failed after 10 rounds: ['munich_hard_train_01202', 'munich_hard_train_01254', 'munich_hard_train_01271', 'munich_hard_train_01341', 'munich_hard_train_01428', 'munich_hard_train_01463', 'munich_hard_train_01483', 'munich_hard_train_01498', 'munich_hard_train_01532', 'munich_hard_train_01553']
+[routes] rejections: {'no_prescreen': 342, 'pathsolver': 22}
+[routes] 2903/3040 (11149s) site 6
+[warn] 24 routes failed after 10 rounds: ['munich_hard_train_02288', 'munich_hard_train_02340', 'munich_hard_train_02357', 'munich_hard_train_02376', 'munich_hard_train_02410', 'munich_hard_train_02500', 'munich_hard_train_02517', 'munich_hard_train_02552', 'munich_hard_train_02569', 'munich_hard_train_02587']
+[routes] rejections: {'no_prescreen': 283, 'pathsolver': 22}
+[routes] 2924/3040 (11824s) site 6
+[site 3] serving BS at [35.400001525878906, 12.399999618530273, 26.799999237060547], 18 interferers at [[-22.600000381469727, -171.60000610351562, 25.0], [167.39999389648438, -137.60000610351562, 25.0], [235.39999389648438, 48.400001525878906, 25.0], [107.4000015258789, 204.39999389648438, 25.0], [-88.5999984741211, 170.39999389648438, 25.0], [-156.60000610351562, -17.600000381469727, 25.0], [-120.5999984741211, -353.6000061035156, 25.0], [99.4000015258789, -325.6000061035156, 25.0], [297.3999938964844, -289.6000061035156, 25.0], [365.3999938964844, -101.5999984741211, 25.0], [431.3999938964844, 76.4000015258789, 25.0], [305.3999938964844, 238.39999389648438, 25.0], [163.39999389648438, 398.3999938964844, 25.0], [-20.600000381469727, 358.3999938964844, 25.0], [-218.60000610351562, 322.3999938964844, 25.0], [-286.6000061035156, 134.39999389648438, 25.0], [-354.6000061035156, -53.599998474121094, 25.0], [-226.60000610351562, -205.60000610351562, 25.0]]
+[warn] 14 routes failed after 10 rounds: ['munich_hard_train_02020', 'munich_hard_train_02168', 'munich_hard_train_02380', 'munich_hard_train_02592', 'munich_hard_train_00385', 'munich_hard_train_02345', 'munich_hard_train_02492', 'munich_hard_train_02737', 'munich_hard_train_02872', 'munich_hard_train_02704']
+[routes] rejections: {'no_prescreen': 292, 'pathsolver': 20}
+[routes] 2974/3040 (12343s) site 3
+[warn] 10 routes failed after 10 rounds: ['munich_hard_train_02132', 'munich_hard_train_02202', 'munich_hard_train_02357', 'munich_hard_train_02376', 'munich_hard_train_02517', 'munich_hard_train_02569', 'munich_hard_train_02622', 'munich_hard_train_02639', 'munich_hard_train_02726', 'munich_hard_train_02989']
+[routes] rejections: {'no_prescreen': 188, 'pathsolver': 11}
+[routes] 3000/3040 (12682s) site 3
+[site 4] serving BS at [-200.60000610351562, -23.600000381469727, 25.0], 18 interferers at [[-298.6000061035156, -199.60000610351562, 25.0], [-100.5999984741211, -195.60000610351562, 25.0], [1.399999976158142, -23.600000381469727, 29.0], [-100.5999984741211, 150.39999389648438, 25.0], [-300.6000061035156, 150.39999389648438, 25.0], [-400.6000061035156, -23.600000381469727, 25.0], [-398.6000061035156, -367.6000061035156, 25.0], [-196.60000610351562, -383.6000061035156, 25.0], [-8.600000381469727, -383.6000061035156, 25.0], [99.4000015258789, -197.60000610351562, 25.0], [197.39999389648438, -23.600000381469727, 25.0], [99.4000015258789, 150.39999389648438, 26.100000381469727], [-0.6000000238418579, 322.3999938964844, 25.0], [-196.60000610351562, 326.3999938964844, 25.0], [-400.6000061035156, 322.3999938964844, 25.0], [-500.6000061035156, 150.39999389648438, 25.0], [-598.5999755859375, -19.600000381469727, 25.0], [-500.6000061035156, -197.60000610351562, 25.0]]
+[warn] 3 routes failed after 10 rounds: ['munich_hard_train_01720', 'munich_hard_train_02493', 'munich_hard_train_02639']
+[routes] rejections: {'no_prescreen': 141, 'pathsolver': 9}
+[routes] 3036/3040 (12926s) site 4
+[routes] re-dropped 112 episodes to other drops; unresolved 4: ['munich_hard_train_02250', 'munich_hard_train_01720', 'munich_hard_train_02493', 'munich_hard_train_02639']
+[routes] done: 3036/3040 routes verified (unresolved episodes are omitted)

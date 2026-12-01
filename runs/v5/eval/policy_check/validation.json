@@ -1,0 +1,48 @@
+{
+ "data": "data/raw/m2_munich_v5_final",
+ "policies": {
+  "salad": {
+   "unit_test": true,
+   "bler_50_id_train": 0.10738839285714286,
+   "bler_within_0.02": true,
+   "step_test_faster_than_olla": true,
+   "validated": true
+  },
+  "salad_cqi": {
+   "unit_test": true,
+   "bler_50_id_train": 0.10975446428571434,
+   "bler_within_0.02": true,
+   "step_test_faster_than_olla": true,
+   "validated": true
+  },
+  "lts": {
+   "unit_test": true,
+   "bler_50_id_train": 0.308125,
+   "bler_criterion": "none (targets throughput, A2.12)",
+   "validated": true
+  },
+  "lts_v": {
+   "unit_test": true,
+   "bler_50_id_train": 0.28044642857142854,
+   "bler_criterion": "none (targets throughput, A2.12)",
+   "validated": true
+  }
+ },
+ "step_test": {
+  "salad": {
+   "steps_to_oracle_mean": 5.0,
+   "steps_to_oracle_max": 5.0,
+   "oracle_mcs": 16
+  },
+  "olla_textbook": {
+   "steps_to_oracle_mean": 88.0,
+   "steps_to_oracle_max": 88.0,
+   "oracle_mcs": 16
+  }
+ },
+ "unit_tests": {
+  "test_lts_concentrates_on_a_static_channel": true,
+  "test_salad_cqi_offset_form": true,
+  "test_salad_tracks_a_static_channel": true
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "registration": "A2.1: a bit-exact replay of 30 episodes per family",
+ "root": "data/raw/m2_munich_v5_final",
+ "families": [
+  "id",
+  "mild",
+  "hard",
+  "f_delay",
+  "f_cqi",
+  "f_mobility",
+  "f_load"
+ ],
+ "per_family": 30,
+ "selection": "per family, sorted paths of all splits, every k-th from the first, k = max(1, n // per_family)",
+ "check": "scripts/validate_traces.py replay_check (u_safe and HARQ exact, features within 1e-4)",
+ "device": "cuda:0",
+ "gpu": "NVIDIA GeForce RTX 5090",
+ "cuda_visible_devices": "0",
+ "commit": "265ee5984f38a3b4897c69fe265294b641b5887d",
+ "start": "2026-10-21 00:30:06",
+ "end": "2026-10-21 00:44:46",
+ "seconds": 879.7,
+ "replayed": 210,
+ "identical": 210,
+ "per_family_result": {
+  "id": {
+   "replayed": 30,
+   "identical": 30,
+   "splits": [
+    "test",
+    "train",
+    "val"
+   ]
+  },
+  "mild": {
+   "replayed": 30,
+   "identical": 30,
+   "splits": [
+    "test",
+    "train"
+   ]
+  },
+  "hard": {
+   "replayed": 30,
+   "identical": 30,
+   "splits": [
+    "test",
+    "train"
+   ]
+  },
+  "f_delay": {
+   "replayed": 30,
+   "identical": 30,
+   "splits": [
+    "test"
+   ]
+  },
+  "f_cqi": {
+   "replayed": 30,
+   "identical": 30,
+   "splits": [
+    "test"
+   ]
+  },
+  "f_mobility": {
+   "replayed": 30,
+   "identical": 30,
+   "splits": [
+    "test"
+   ]
+  },
+  "f_load": {
+   "replayed": 30,
+   "identical": 30,
+   "splits": [
+    "test"
+   ]
+  }
+ }
+}

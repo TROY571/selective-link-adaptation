@@ -1,0 +1,17 @@
+feature,n,n_bytes_diff,max_abs
+cqi_db,215040,0,0.0
+cqi_age,215040,0,0.0
+cqi_delta_db,215040,0,0.0
+cqi_mean_w,215040,0,0.0
+cqi_std_w,215040,0,0.0
+ack_last,215040,0,0.0
+nack_rate_w,215040,0,0.0
+mcs_prev,215040,0,0.0
+mcs_mean_w,215040,0,0.0
+se_prev_known,215040,0,0.0
+se_mean_w_known,215040,0,0.0
+olla_offset_db,215040,0,0.0
+u_safe,215040,0,0.0
+kappa_prev,215040,0,0.0
+speed_kmh,215040,0,0.0
+family_id,215040,0,0.0

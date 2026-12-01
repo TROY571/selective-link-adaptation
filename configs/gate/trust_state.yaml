@@ -1,0 +1,19 @@
+# M5 trust-state gate (plan Eqs. 9-11, 19; M5 log 1.2). The sweep overrides hidden (= state dimension d),
+# seed, name and out:  python scripts/train_gate.py --config configs/gate/trust_state.yaml --hidden 8 --seed 0 --name ...
+# NOTE: the root / proposer values below are the PILOT defaults; the confirmatory chains (runs/v3s_confirm.sh,
+#   runs/v3s_meta.sh, runs/v3s_lvl1.sh, runs/v3s_ablation.sh) override root, proposer, name, out and the drop-inputs on the command line.
+root: data/raw/m2_munich_v2
+proposer: runs/m3/tf_l3_s0/best.pt   # fixed main proposer (plan 9.1)
+arch: trust
+hidden: 8                    # state dimension d: the GRU hidden size itself (nothing else is carried between steps)
+drop_inputs: "14,15"         # masked: speed, family id (constant / out of range on ID training)
+kappas: "0,0.5,1"            # behaviour policies of the training roll-outs, as in M4
+lambda_gain: 0.5             # Eq. 18
+lambda_defer: 0.5
+steps: 2500                  # optimiser steps, each on 32 full 1,024-step episodes (full-episode BPTT, zero initial state)
+episodes_per_batch: 32
+lr: 0.002
+clip: 1.0
+warmup: 128
+train_family: id
+seed: 0

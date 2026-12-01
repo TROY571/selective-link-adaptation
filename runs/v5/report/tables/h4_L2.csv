@@ -1,0 +1,15 @@
+family,competitor,A(d=16) - A(competitor),one-sided 95 % bound
+id,confidence gate,"0.506 [0.473, 0.540]",0.479
+id,rule: MCS excess,"0.083 [0.005, 0.163]",0.017
+mild,confidence gate,"0.454 [0.385, 0.508]",0.398
+mild,rule: MCS excess,"−0.006 [−0.124, 0.111]",−0.103
+hard,confidence gate,"0.432 [0.346, 0.542]",0.357
+hard,rule: MCS excess,"−0.454 [−0.678, −0.285]",−0.639
+f_delay,confidence gate,"0.379 [0.305, 0.458]",0.317
+f_delay,rule: MCS excess,"−0.143 [−0.256, −0.048]",−0.239
+f_cqi,confidence gate,"0.134 [0.082, 0.174]",0.090
+f_cqi,rule: MCS excess,"−0.646 [−0.811, −0.494]",−0.783
+f_mobility,confidence gate,"0.489 [0.442, 0.528]",0.451
+f_mobility,rule: MCS excess,"0.158 [0.072, 0.262]",0.085
+f_load,confidence gate,"0.609 [0.569, 0.653]",0.574
+f_load,rule: MCS excess,"−0.031 [−0.060, −0.009]",−0.055

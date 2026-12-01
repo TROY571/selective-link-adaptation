@@ -1,0 +1,39 @@
+{
+ "root": "data/raw/m2_munich_v5_final",
+ "name": "v5/m3/L2/tf_l03_s0",
+ "arch": "transformer",
+ "hidden": 64,
+ "context_len": 32,
+ "objective": "exp_loss",
+ "lambda_prop": 0.3,
+ "layers": 2,
+ "mlp_window": 1,
+ "drop_features": "11,12,14,15",
+ "train_family": "id",
+ "dagger_iters": 4,
+ "steps": 3000,
+ "batch": 2048,
+ "lr": 0.002,
+ "warmup": 128,
+ "seed": 0,
+ "limit": 0,
+ "eval_only": false,
+ "eval_families": "id,mild,hard",
+ "eval_splits": "val",
+ "out": "runs/v5/m3/L2/tf_l03_s0",
+ "config": "configs/proposer/tf_l3.yaml",
+ "code_version": "7e8e5bc",
+ "builder": "src.proposer.models:build_transformer",
+ "builder_kw": {
+  "d_model": 64,
+  "layers": 2,
+  "context_len": 32,
+  "drop_features": [
+   11,
+   12,
+   14,
+   15
+  ]
+ },
+ "created": "2026-10-17T18:51:04"
+}

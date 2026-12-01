@@ -1,0 +1,65 @@
+{
+ "level": "L2",
+ "script": "scripts/v5_h1ci.py (A2.9 two-sided intervals of the H1 quantities; V5 log 52)",
+ "code_version": "0ed1525e40b88a9bdd5bc3a4b919ac8957fa4de0",
+ "analysis": {
+  "code_version": "7a64e4376d546a6541d3f8b6d39242876b3cf032",
+  "generator": "numpy.random.default_rng",
+  "seed": 0,
+  "resamples": 2000,
+  "numpy": "2.5.3",
+  "analysis_out": "runs/v5/analysis/L2"
+ },
+ "bootstrap": "tile (A2.9: the tile result decides; the episode bootstrap is a sensitivity and not repeated here)",
+ "families": [
+  "id",
+  "mild",
+  "hard",
+  "f_delay",
+  "f_cqi",
+  "f_mobility",
+  "f_load"
+ ],
+ "sequence": [
+  128,
+  64,
+  48,
+  32,
+  24,
+  20,
+  16,
+  12,
+  8,
+  4,
+  2
+ ],
+ "reference": "trust_d256",
+ "anchor": "current_only",
+ "inputs": {
+  "evaluation_files": 129,
+  "frozen_list": "runs/v5/eval/SHA256_EVAL.csv",
+  "records": "runs/v5/eval/L2/records",
+  "compared_sha256": {
+   "runs/v5/analysis/L2/h1.csv": "cc630e3de8580c9fb7872981067e3c6229e8411c549a8e53e2bf18f012d57707",
+   "runs/v5/analysis/L2/h1_memory.csv": "3acad81491e454c9580ef8d8cbc06be383850e4223758b398c8bee78b8f2a68b",
+   "runs/v5/analysis/L2/summary.json": "086f93c7384f47d26c936260393d37e95be687410f3b13089e6677d485e6a040"
+  }
+ },
+ "numpy": "2.5.3",
+ "threads": {
+  "OMP_NUM_THREADS": "8",
+  "MKL_NUM_THREADS": "8",
+  "OPENBLAS_NUM_THREADS": "8",
+  "NUMEXPR_NUM_THREADS": "8"
+ },
+ "rows": 77,
+ "memory_rows": 21,
+ "checks": {
+  "1_frozen_inputs": true,
+  "2_draws_environment_settings": true,
+  "3_h1_csv_exactly": true,
+  "4_h1_memory_csv_exactly": true,
+  "5_intervals_consistent_with_bounds": true
+ },
+ "elapsed_s": 322
+}

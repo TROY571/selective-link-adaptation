@@ -1,0 +1,63 @@
+{
+ "level": "L1",
+ "script": "scripts/v5_posthoc_ungated_paired.py (post hoc addition beyond A2; V5 log 106)",
+ "code_version": "5a8cf86779c01d1186ca629fcfb0a71e02510da0",
+ "candidate": {
+  "name": "mlp_w8_l3_s1",
+  "rule": "lowest always-AI stage-one loss on ID validation (sweep_summary.csv loss_ai = record D2 best_val_loss_ai)",
+  "loss_ai": -2.3959522247314453,
+  "loss_ai_from_its_table_file": -2.3959521433403714,
+  "runner_up": "mlp_w8_l3_s2",
+  "runner_up_loss_ai": -2.206238031387329,
+  "lambda": 3.0,
+  "seed": 1,
+  "checkpoint_sha256": "c44e0e04870d4ff356ea07fa849f97ac9bb000ea0e2a53342058d1f7e4385b16",
+  "file": "runs/v5/m3/test/L1/mlp_w8_l3_s1.npz",
+  "file_sha256": "075b5a95d8dc8d62cd132da49b27ca3d8aa658b3d8b5e360835e4403e3e453d9",
+  "note": "the candidate's test loss has no registered counterpart; check 3 ties its file to its validation loss"
+ },
+ "selected_proposer": "mlp_w8_l1_s0",
+ "gate": "trust_d16",
+ "seeds": 96,
+ "analysis": {
+  "code_version": "7a64e4376d546a6541d3f8b6d39242876b3cf032",
+  "generator": "numpy.random.default_rng",
+  "seed": 0,
+  "resamples": 2000,
+  "numpy": "2.5.3",
+  "analysis_out": "runs/v5/analysis/L1"
+ },
+ "numpy": "2.4.3",
+ "eval_dir": "<local>/v5_frozen_eval/runs/v5/eval/L1",
+ "threads": {
+  "OMP_NUM_THREADS": "8",
+  "MKL_NUM_THREADS": "8",
+  "OPENBLAS_NUM_THREADS": "8",
+  "NUMEXPR_NUM_THREADS": "8"
+ },
+ "inputs": {
+  "evaluation_array_files": 97,
+  "frozen_list": "runs/v5/eval/SHA256_EVAL.csv",
+  "records": "runs/v5/eval/L1/records",
+  "main_csv": "runs/v5/analysis/L1/main.csv",
+  "gain_csv": "runs/v5/report/gain_L1.csv",
+  "proposers_test_csv": "runs/v5/m3/test/proposers_test.csv",
+  "sweep_summary": "runs/v5/m3/L1/sweep_summary.csv",
+  "record_d2": "runs/v5/m3/L1/checkpoints.csv"
+ },
+ "checks": {
+  "0_candidate_rule_gate_and_clean_tree": true,
+  "1_frozen_inputs": true,
+  "2_record_d3_fits": true,
+  "3_candidate_file_and_same_olla": true,
+  "4_registered_values_reproduced": true,
+  "4_values_compared": 252,
+  "4_values_bitwise_equal": 176,
+  "4_largest_abs_difference": 1.7763568394002505e-15,
+  "4_largest_at": "mild trust_d16 se",
+  "4_tolerance": 1e-12
+ },
+ "interval": "two-sided 95 % percentile interval over record D3's resamples; difference = candidate - gated; it covers the test tiles and the gate's training seeds given the two proposer checkpoints",
+ "clear_margin": 0.05,
+ "elapsed_s": 9
+}

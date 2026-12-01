@@ -1,0 +1,108 @@
+{
+ "level": "L2",
+ "script": "scripts/v5_posthoc_olla_outage.py (post hoc addition beyond A2; V5 log 109)",
+ "code_version": "6e479422dcafba21c2034020d532ad567de9deba",
+ "groups": {
+  "without_outage": "record D1 outage_frac == 0 (no post-warm-up opportunity with the oracle TBLER of the lowest MCS above the target)",
+  "with_outage": "record D1 outage_frac > 0",
+  "episodes_without_outage": {
+   "id": 151,
+   "mild": 103,
+   "hard": 192,
+   "f_delay": 152,
+   "f_cqi": 155,
+   "f_mobility": 93,
+   "f_load": 272
+  }
+ },
+ "configuration": {
+  "bler_target": 0.1,
+  "num_slots": 1024,
+  "warmup_slots": 128,
+  "max_outage_frac": 0.15,
+  "olla": {
+   "delta_up": 1.0,
+   "offset_min": -20.0,
+   "offset_max": 20.0
+  },
+  "harq_delay": {
+   "id": 1,
+   "mild": 1,
+   "hard": 2,
+   "f_delay": 2,
+   "f_cqi": 1,
+   "f_mobility": 1,
+   "f_load": 1
+  }
+ },
+ "analysis": {
+  "code_version": "7a64e4376d546a6541d3f8b6d39242876b3cf032",
+  "generator": "numpy.random.default_rng",
+  "seed": 0,
+  "resamples": 2000,
+  "numpy": "2.5.3",
+  "analysis_out": "runs/v5/analysis/L2"
+ },
+ "numpy": "2.4.3",
+ "pandas": "3.0.1",
+ "eval_dir": "<local>/v5_frozen_eval/runs/v5/eval/L2",
+ "threads": {
+  "OMP_NUM_THREADS": "8",
+  "MKL_NUM_THREADS": "8",
+  "OPENBLAS_NUM_THREADS": "8",
+  "NUMEXPR_NUM_THREADS": "8"
+ },
+ "inputs": {
+  "shared_evaluation_file": {
+   "path": "runs/v5/eval/L2/shared/episodes.npz",
+   "sha256": "2160b8f480305bee126f8c22d1fb874d6a9b7c2a27672c2720a771a6e8a1ce4d",
+   "frozen_list": "runs/v5/eval/SHA256_EVAL.csv"
+  },
+  "tracked_files_sha256": {
+   "runs/v5/data/episodes.csv": "ada3ffd0d9bbea7ef4eb9161c8d40b6388fcb574c2a53090907f5f28a66dfcdd",
+   "runs/v5/eval/L2/records/draws.npz": "5a6cf795ba9f00dd5e5a066e16360bf788a401283b88f5d7072fcd4adb1ab26d",
+   "runs/v5/eval/L2/records/bootstrap.json": "5215e61e7160191838e2037dd7ae8681d55d657ff59e3a5ed0beb18ffadd893e",
+   "runs/v5/analysis/L2/main.csv": "9b3e31f2f2cfcf5b0a57d4c6d6d32a884bbf1acc82959df4f9c9fa16c41f35e8",
+   "runs/v5/m1/episodes.npz": "6530613909ac80474777ae071f981d73d2c9d59c3bbda93a33c2e5357c1f546e",
+   "runs/v5/m1/curves.csv": "828ca3317b651ca6adf7e76ebd59557d5ac19897450deb1c3bc0fdfe901c4be4",
+   "configs/data/m2_munich_v5.yaml": "40ff0b3d1ce22e7959cd8bfa1a4bf9c05d9d2fd63836f63905a7a2c4f546a890",
+   "runs/v5/eval/SHA256_EVAL.csv": "a34f3884f84b74cffb819b22fcf695c6dfd8ec24f3a823f43059c237e651a8e5"
+  }
+ },
+ "checks": {
+  "0_clean_tree_and_configuration": true,
+  "1_frozen_shared_file": true,
+  "2_record_d3_fits": true,
+  "3_record_d1_fits": true,
+  "4_registered_values_reproduced": true,
+  "5_baseline_run_is_the_same_olla": true,
+  "6_offset_curve_follows_update_rule": true,
+  "4_values_compared": 63,
+  "4_values_bitwise_equal": 63,
+  "4_largest_abs_difference": 0.0,
+  "4_largest_at": "",
+  "4_tolerance": 1e-12,
+  "5_curve_tolerance": 1e-09,
+  "5_offset_tolerance_db": 0.0001,
+  "6_rule_tolerance_db": 0.0001
+ },
+ "interval": "two-sided 95 % percentile interval over record D3's tile draws of the level-2 analysis; a rate of a group is formed inside each draw; draws without an episode of a group are left out and counted (undefined_draws_*)",
+ "descriptive_without_interval": [
+  "largest_tile_share_wo",
+  "effective_tiles_wo",
+  "share_of_excess_wo",
+  "corr_outage_bler",
+  "harq_delay",
+  "offset_start_db",
+  "offset_end_db",
+  "offset_rise_db",
+  "bler_fb",
+  "excess_fb",
+  "excess_from_rise",
+  "excess_truncated",
+  "truncated_db_per_episode"
+ ],
+ "offset_bookkeeping": "BLER_fb - beta = (1 - beta) / delta_up * (rise + truncated) / n, from the update rule of thesis Eq. (3.4) applied to the registered mean curves; not a count of the clipped updates",
+ "clear_margin": 0.05,
+ "elapsed_s": 0
+}
